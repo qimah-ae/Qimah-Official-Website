@@ -18,7 +18,7 @@ function navigateTo(section, focusTarget) {
   cancelArrival();
   if (location.hash !== hash) history.pushState(null, "", hash);
   const focus = focusTarget || heading;
-  if (!focus.matches("input, select, button, a")) focus.tabIndex = -1;
+  if (!focus.matches("input, select, button, a, summary")) focus.tabIndex = -1;
   focus.focus({ preventScroll: true });
 
   if (!reducedMotion.matches) {
@@ -154,13 +154,43 @@ for (const button of all("[data-page]")) {
   });
 }
 
-const sample = {
-  Customer: "Mariam Al Noor",
-  Service: "Villa design",
-  Message: "Could you quote for redesigning our villa living room in Dubai?",
+const enquiries = {
+  quote: {
+    sample: {
+      Customer: "Mariam Al Noor",
+      Service: "Villa design",
+      Message:
+        "Could you quote for redesigning our villa living room in Dubai?",
+    },
+    inbox: "Website form · Villa design quote from Mariam Al Noor",
+    owner: "Layla · Studio coordinator handles new design projects.",
+    task: "Tomorrow, 10:00 AM · Ask for the room dimensions and arrange a consultation.",
+  },
+  booking: {
+    sample: {
+      Customer: "Omar Hassan",
+      Source: "WhatsApp",
+      Message: "Can I book an apartment styling consultation this Friday?",
+    },
+    inbox: "WhatsApp · Appointment request from Omar Hassan",
+    owner: "Sara · The booking coordinator checks the studio calendar.",
+    task: "Today, 3:00 PM · Offer two consultation times and confirm the slot.",
+  },
+  urgent: {
+    sample: {
+      Customer: "Noor Khalid",
+      Source: "Email",
+      Message:
+        "We haven’t received the revised quote and need it before tomorrow’s approval meeting.",
+    },
+    inbox: "Email · Existing customer needs a revised quote urgently",
+    owner: "Amal · The account lead can find and approve the revision.",
+    task: "Within one hour · Send the revised quote and confirm receipt.",
+  },
 };
-for (const id of ["web-sample", "automation-sample"]) {
-  const list = byId(id);
+
+function renderSample(list, sample) {
+  list.replaceChildren();
   for (const [label, value] of Object.entries(sample)) {
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
@@ -169,6 +199,7 @@ for (const id of ["web-sample", "automation-sample"]) {
     list.append(term, detail);
   }
 }
+renderSample(byId("web-sample"), enquiries.quote.sample);
 
 const tap = byId("tap");
 const tapStage = tap.closest(".nfc-stage");
@@ -176,11 +207,46 @@ const phoneProfile = byId("phone-profile");
 const idlePhone = byId("phone-idle");
 const tapStatus = byId("nfc-status");
 const resetTap = byId("reset-tap");
+const card = tapStage.querySelector(".nfc-card");
+const cardProfiles = {
+  business: {
+    initials: "D&G",
+    name: "Dune & Grain",
+    subtitle: "Interiors studio · Dubai",
+    services: "Villa design · Apartment styling · Design consultation",
+    directions: "Alserkal Avenue, Dubai · Concept studio",
+    email: "hello@duneandgrain.example",
+    cardSubtitle: "Business Card",
+  },
+  executive: {
+    initials: "LA",
+    name: "Layla Al Mansoori",
+    subtitle: "CEO · Dune & Grain",
+    services: "Leadership profile · Studio partnerships · Speaking enquiries",
+    directions: "Dubai · Meetings by appointment",
+    email: "layla@duneandgrain.example",
+    cardSubtitle: "CEO Card",
+  },
+  qimah: {
+    initials: "Q",
+    name: "Qimah",
+    subtitle: "Digital Solutions · UAE",
+    services: "Websites · NFC solutions · Lead automation · Consulting",
+    directions: "UAE · Meetings by appointment",
+    email: "",
+    cardSubtitle: "Qimah Card",
+  },
+};
+const profileActions = all("[data-profile]");
+let cardPreset = "business";
 let revealCard;
+let cardTimer;
+let cardMotion;
 
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) {
     stopPreviewMotion();
+    cardMotion?.cancel();
     revealCard?.();
     cancelArrival();
   }
@@ -193,9 +259,26 @@ tap.addEventListener("click", () => {
   tap.setAttribute("aria-disabled", "true");
   tapStatus.textContent = "Reading the card…";
 
-  const timer = setTimeout(() => revealCard?.(), 240);
+  if (!reducedMotion.matches && card.animate) {
+    const from = card.getBoundingClientRect();
+    const phone = tapStage.querySelector(".phone").getBoundingClientRect();
+    const x = phone.left + phone.width * 0.16 - (from.left + from.width / 2);
+    const y = phone.top + phone.height * 0.26 - (from.top + from.height / 2);
+    cardMotion = card.animate(
+      [
+        { transform: "rotate(-7deg)" },
+        {
+          transform: `translate(${x}px,${y}px) rotate(5deg) scale(.72)`,
+          offset: 0.5,
+        },
+        { transform: "rotate(-7deg)" },
+      ],
+      { duration: 640, easing: "cubic-bezier(.32,0,.28,1)" },
+    );
+  }
+  cardTimer = setTimeout(() => revealCard?.(), 320);
   revealCard = () => {
-    clearTimeout(timer);
+    clearTimeout(cardTimer);
     revealCard = null;
     idlePhone.inert = true;
     phoneProfile.inert = false;
@@ -210,7 +293,10 @@ tap.addEventListener("click", () => {
   if (reducedMotion.matches) revealCard();
 });
 
-resetTap.addEventListener("click", () => {
+function resetCard() {
+  clearTimeout(cardTimer);
+  revealCard = null;
+  cardMotion?.cancel();
   tapStage.dataset.tapState = "ready";
   idlePhone.inert = false;
   phoneProfile.inert = true;
@@ -223,99 +309,154 @@ resetTap.addEventListener("click", () => {
     button.setAttribute("aria-pressed", "false");
   phoneProfile.querySelector('[data-profile="contact"]').textContent =
     "Save contact";
-  tap.focus({ preventScroll: true });
   resetTap.disabled = true;
+}
+
+resetTap.addEventListener("click", () => {
+  resetCard();
+  tap.focus({ preventScroll: true });
 });
 
-const profileActions = all("[data-profile]");
-const profileResults = {
-  services: "Villa design · Apartment styling · Design consultation",
-  directions:
-    "Sample route: Alserkal Avenue, 17th Street → courtyard → concept studio.",
-};
+for (const setting of ["preset", "tone", "finish"]) {
+  const buttons = all(`[data-card-${setting}]`);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      resetCard();
+      selectButton(buttons, button);
+      const value = button.getAttribute(`data-card-${setting}`);
+      card.dataset[setting] = value;
+      if (setting !== "preset") return;
+      cardPreset = value;
+      phoneProfile.dataset.preset = value;
+      const { initials, name, subtitle, cardSubtitle } = cardProfiles[value];
+      byId("card-initials").textContent = initials;
+      byId("card-initials").hidden = value === "qimah";
+      byId("card-logo").hidden = value !== "qimah";
+      byId("card-name").textContent = byId("profile-name").textContent = name;
+      byId("profile-subtitle").textContent = subtitle;
+      byId("card-subtitle").textContent = cardSubtitle;
+    });
+  }
+}
 let contactSaved = false;
 for (const button of profileActions) {
   button.addEventListener("click", () => {
     selectButton(profileActions, button);
     const action = button.dataset.profile;
+    const { name, services, directions, email } = cardProfiles[cardPreset];
     if (action === "contact") {
       contactSaved = !contactSaved;
       button.textContent = contactSaved
         ? "Remove saved contact"
         : "Save contact";
       byId("phone-result").textContent = contactSaved
-        ? "Saved in this demo as Dune & Grain · hello@duneandgrain.example"
+        ? `Saved in this demo as ${name}${email ? ` · ${email}` : ""}`
         : "Removed from this demo’s contacts.";
       return;
     }
-    byId("phone-result").textContent = profileResults[action];
+    byId("phone-result").textContent =
+      action === "services" ? services : `Sample route: ${directions}.`;
   });
 }
 
-const leadSteps = [
-  `Received: ${sample.Service} quote from ${sample.Customer}`,
-  "Assigned to Layla, studio coordinator",
-  "Task created: Layla to reply by the next business day",
-];
 const inboxItems = [...all("#inbox li")];
-const waitingSteps = inboxItems.map((item) => item.textContent);
 const inboxStatus = byId("inbox-status");
 const send = byId("send");
+const nextLead = byId("advance-lead");
 const webSend = byId("web-send");
 const replay = byId("replay");
-let timer;
+const leadButtons = all("[data-lead]");
+const waitingSteps = inboxItems.map(
+  (item) => item.querySelector("span").textContent,
+);
+let selectedLead = "quote";
+let leadStep = -1;
 
-function startEnquiry() {
-  clearTimeout(timer);
+function chooseLead(key) {
+  selectedLead = key;
+  selectButton(
+    leadButtons,
+    [...leadButtons].find((button) => button.dataset.lead === key),
+  );
+  renderSample(byId("automation-sample"), enquiries[key].sample);
+  leadStep = -1;
+  inboxStatus.textContent =
+    "Start a sample to see how the right person gets the next task.";
+  nextLead.disabled = true;
+  replay.disabled = true;
   for (const [index, item] of inboxItems.entries()) {
-    item.textContent = waitingSteps[index];
+    item.querySelector("span").textContent = waitingSteps[index];
     item.classList.remove("done");
+    item.removeAttribute("aria-current");
   }
-  send.disabled = true;
-  webSend.disabled = true;
-  replay.disabled = false;
-  if (document.activeElement === send) replay.focus();
-  inboxStatus.textContent = "Sending sample enquiry…";
-
-  function advance(index) {
-    const item = inboxItems[index];
-    item.textContent = leadSteps[index];
-    item.classList.add("done");
-    inboxStatus.textContent = leadSteps[index];
-
-    if (index + 1 < leadSteps.length) {
-      timer = setTimeout(
-        () => advance(index + 1),
-        reducedMotion.matches ? 0 : 650,
-      );
-    } else {
-      send.disabled = false;
-      webSend.disabled = false;
-    }
-  }
-
-  advance(0);
 }
 
-send.addEventListener("click", startEnquiry);
-replay.addEventListener("click", startEnquiry);
+function advanceLead() {
+  const { inbox, owner, task } = enquiries[selectedLead];
+  const stages = [inbox, owner, task];
+  leadStep += 1;
+  const item = inboxItems[leadStep];
+  item.querySelector("span").textContent = stages[leadStep];
+  item.classList.add("done");
+  for (const [index, entry] of inboxItems.entries()) {
+    if (index === leadStep) entry.setAttribute("aria-current", "step");
+    else entry.removeAttribute("aria-current");
+  }
+  inboxStatus.textContent = [
+    "Message captured. Next, choose its owner.",
+    "Owner assigned. Next, schedule the follow-up.",
+    "Follow-up scheduled. Your team knows who replies and by when.",
+  ][leadStep];
+  nextLead.disabled = leadStep === stages.length - 1;
+  if (nextLead.disabled && document.activeElement === nextLead) replay.focus();
+  replay.disabled = false;
+}
+
+function startLead(key) {
+  chooseLead(key);
+  advanceLead();
+}
+
+chooseLead("quote");
+for (const button of leadButtons) {
+  button.addEventListener("click", () => chooseLead(button.dataset.lead));
+}
+send.addEventListener("click", () => startLead(selectedLead));
+nextLead.addEventListener("click", advanceLead);
+replay.addEventListener("click", () => {
+  startLead(selectedLead);
+  replay.focus();
+});
 webSend.addEventListener("click", () => {
-  startEnquiry();
+  startLead("quote");
   navigateTo(byId("automation"));
 });
 
 const scenarios = [
   [
-    "A WhatsApp enquiry arrives after hours, another comes through the website, and each waits for someone to remember to reply.",
-    "Route both channels into a shared inbox, assign each enquiry to one owner, and flag any unanswered message after one business day.",
+    "An installer sends quotes by email. Nobody tracks which customers opened a conversation or when to follow up, so jobs go cold.",
+    "Create a simple quote pipeline with a named owner, a follow-up date, and a weekly list of open quotes.",
   ],
   [
-    "The team copies client details from chat into a spreadsheet and then into a task board. The three records drift apart.",
-    "Review which tools the team actually uses, choose one system for client records, and connect it to the task board for handoffs.",
+    "Staff take appointments in WhatsApp and write them in separate calendars. Two customers can get the same slot, and missed visits go unnoticed.",
+    "Use a shared calendar, set booking limits, and send reminders with a clear way to reschedule.",
   ],
   [
-    "Customers find an old number in search and have to send a direct message to ask about hours, location, and services.",
-    "Agree on one set of contact details, update the listings, and publish a mobile-friendly contact page with hours, directions, and a clear enquiry route.",
+    "A shop sells items at the counter and through Instagram. Both teams promise the last unit because their stock counts disagree.",
+    "Pick one inventory record, connect sales channels where practical, and flag low-stock items before accepting more orders.",
+  ],
+  [
+    "A technician finishes a job but can’t close it until a manager finds the photos and signs off in a group chat.",
+    "Give every job a checklist, a single place for photos, and an approval request that goes to the right person.",
+  ],
+  [
+    "A salon changes locations, but old search listings still send customers to the previous address and phone number.",
+    "Audit key listings, choose one source for opening hours and directions, and update the website and listings together.",
+  ],
+  [
+    "A business pays for ads and gets calls, WhatsApp messages, and forms, but nobody knows which campaign led to a paying customer.",
+    "Record the enquiry source, tie it to confirmed sales, and review cost per customer before moving the budget.",
   ],
 ];
 const scenarioButtons = all("[data-scenario]");
@@ -369,7 +510,34 @@ for (const [index, tab] of processTabs.entries()) {
   });
 }
 
-const serviceSelect = byId("service");
+const slides = [...all(".upcoming-slide")];
+let slideIndex = 0;
+function changeSlide(offset) {
+  slideIndex = (slideIndex + offset + slides.length) % slides.length;
+  for (const [index, slide] of slides.entries())
+    slide.hidden = index !== slideIndex;
+  const name = slides[slideIndex].querySelector(".eyebrow").textContent.trim();
+  byId("slide-position").textContent =
+    `${slideIndex + 1} / ${slides.length} · ${name}`;
+}
+byId("slide-prev").addEventListener("click", () => changeSlide(-1));
+byId("slide-next").addEventListener("click", () => changeSlide(1));
+
+const serviceSummary = byId("service-summary");
+const serviceOptions = all('input[name="service"]');
+function showService(option) {
+  option.checked = true;
+  byId("service-value").textContent = option.labels[0].textContent.trim();
+}
+for (const option of serviceOptions) {
+  option.addEventListener("change", () => showService(option));
+}
+byId("service-picker").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && byId("service-picker").open) {
+    byId("service-picker").open = false;
+    serviceSummary.focus();
+  }
+});
 const contactStatus = byId("contact-status");
 for (const link of all('a[href^="#"]:not(.skip)')) {
   link.addEventListener("click", (event) => {
@@ -387,10 +555,14 @@ for (const link of all('a[href^="#"]:not(.skip)')) {
     event.preventDefault();
 
     if (section.id === "contact" && link.hasAttribute("data-service")) {
-      serviceSelect.value = link.dataset.service;
+      const option = [...serviceOptions].find(
+        (input) => input.value === link.dataset.service,
+      );
+      if (option) showService(option);
+      byId("service-picker").open = false;
       contactStatus.textContent = "";
     }
-    navigateTo(section, section.id === "contact" ? serviceSelect : null);
+    navigateTo(section, section.id === "contact" ? serviceSummary : null);
   });
 }
 

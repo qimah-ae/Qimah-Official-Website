@@ -156,10 +156,13 @@
                 <use href="assets/service-icons.svg#web"></use></svg
               >Website Design &amp; Development
             </p>
-            <h2 id="website-title">Make It Easier To Choose You</h2>
+            <h2 id="website-title">
+              Get Found. Give Customers A Reason To Choose You.
+            </h2>
             <p>
-              Give customers a site where they can understand what you offer and
-              ask for a quote from any device.
+              Turn online searches into real enquiries. Qimah builds fast,
+              mobile-friendly websites that show what you do, where you work,
+              and why customers should choose you.
             </p>
           </div>
           <a
@@ -169,6 +172,62 @@
             >Discuss this service
             <span class="arrow out" aria-hidden="true"></span
           ></a>
+        </div>
+        <div class="benefit-strip">
+          <article>
+            <svg
+              class="service-icon"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="assets/service-icons.svg#consulting"></use>
+            </svg>
+            <div>
+              <h3>Show Up In Local Searches</h3>
+              <p>
+                Clear service and location pages help people find you when they
+                need what you offer.
+              </p>
+            </div>
+          </article>
+          <article>
+            <svg
+              class="service-icon"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="assets/service-icons.svg#web"></use>
+            </svg>
+            <div>
+              <h3>Make A Strong First Impression</h3>
+              <p>
+                Show your work, answer common questions, and make your business
+                look credible on any screen.
+              </p>
+            </div>
+          </article>
+          <article>
+            <svg
+              class="service-icon"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <use href="assets/service-icons.svg#workflow"></use>
+            </svg>
+            <div>
+              <h3>Turn Visits Into Enquiries</h3>
+              <p>
+                Put quotes, calls, and WhatsApp within reach so interested
+                visitors know exactly what to do next.
+              </p>
+            </div>
+          </article>
         </div>
         <div class="stage">
           <div class="stage-bar">
@@ -296,8 +355,9 @@
             </p>
             <h2 id="nfc-title">Connect In A Single Tap</h2>
             <p>
-              Turn a physical card into a business profile customers can use in
-              one tap.
+              Make the introduction last. A branded NFC card can open your
+              services, directions, or a contact profile in one tap. Try a
+              design for your business, your leadership team, or Qimah.
             </p>
           </div>
           <a class="service-link" href="#contact" data-service="NFC Solutions"
@@ -312,14 +372,93 @@
               >Ready to tap</span
             >
           </div>
+          <div class="card-builder">
+            <fieldset>
+              <legend>Card Design</legend>
+              <div class="demo-options">
+                <button
+                  type="button"
+                  data-card-preset="business"
+                  aria-pressed="true"
+                >
+                  Business</button
+                ><button
+                  type="button"
+                  data-card-preset="executive"
+                  aria-pressed="false"
+                >
+                  CEO</button
+                ><button
+                  type="button"
+                  data-card-preset="qimah"
+                  aria-pressed="false"
+                >
+                  Qimah
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Colour</legend>
+              <div class="demo-options">
+                <button type="button" data-card-tone="blue" aria-pressed="true">
+                  Sapphire</button
+                ><button
+                  type="button"
+                  data-card-tone="black"
+                  aria-pressed="false"
+                >
+                  Onyx</button
+                ><button
+                  type="button"
+                  data-card-tone="gold"
+                  aria-pressed="false"
+                >
+                  Champagne
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Finish</legend>
+              <div class="demo-options">
+                <button
+                  type="button"
+                  data-card-finish="matte"
+                  aria-pressed="true"
+                >
+                  Matte</button
+                ><button
+                  type="button"
+                  data-card-finish="metal"
+                  aria-pressed="false"
+                >
+                  Brushed Metal
+                </button>
+              </div>
+            </fieldset>
+          </div>
           <div class="nfc-demo">
             <div class="tap-area">
-              <div class="nfc-card" aria-hidden="true">
+              <div
+                class="nfc-card"
+                data-tone="blue"
+                data-finish="matte"
+                data-preset="business"
+                aria-hidden="true"
+              >
                 <div>
-                  <img src="assets/qimah.svg" alt="" width="34" height="28" />
+                  <img
+                    id="card-logo"
+                    src="assets/qimah.svg"
+                    alt=""
+                    width="34"
+                    height="28"
+                    hidden
+                  />
+                  <span id="card-initials">D&amp;G</span>
                   <span class="signal"><i></i><i></i><i></i></span>
                 </div>
-                <small>BUSINESS PROFILE</small><strong>Qimah</strong>
+                <small id="card-subtitle">Business Card</small
+                ><strong id="card-name">Dune &amp; Grain</strong>
               </div>
               <div class="tap-controls">
                 <button
@@ -349,8 +488,8 @@
                 <div id="phone-profile" inert>
                   <div class="phone-cover"></div>
                   <div class="phone-content">
-                    <strong>Dune &amp; Grain</strong>
-                    <p>Interiors studio · Dubai</p>
+                    <strong id="profile-name">Dune &amp; Grain</strong>
+                    <p id="profile-subtitle">Interiors studio · Dubai</p>
                     <div
                       class="phone-actions"
                       role="group"
@@ -411,25 +550,52 @@
             ><span class="simulation">Simulation only</span>
           </div>
           <div class="automation-grid">
-            <div class="demo-panel">
-              <h3>Sample Quote Request</h3>
+            <div class="demo-panel lead-source">
+              <h3>Choose An Incoming Enquiry</h3>
+              <div
+                class="demo-options"
+                role="group"
+                aria-label="Sample enquiries"
+              >
+                <button type="button" data-lead="quote" aria-pressed="true">
+                  Website Quote
+                </button>
+                <button type="button" data-lead="booking" aria-pressed="false">
+                  WhatsApp Booking
+                </button>
+                <button type="button" data-lead="urgent" aria-pressed="false">
+                  Urgent Follow-Up
+                </button>
+              </div>
               <dl class="sample" id="automation-sample"></dl>
-              <div class="actions">
-                <button id="send" class="button primary">
-                  Send sample enquiry</button
+              <button id="send" class="button primary">Start Simulation</button>
+            </div>
+            <div class="demo-panel" aria-labelledby="inbox-title">
+              <h3 id="inbox-title">Dune &amp; Grain Inbox</h3>
+              <p id="inbox-status" role="status">
+                Start a sample to see how the right person gets the next task.
+              </p>
+              <ol class="inbox" id="inbox">
+                <li>
+                  <strong>Capture</strong
+                  ><span>Log the message and where it came from.</span>
+                </li>
+                <li>
+                  <strong>Assign</strong
+                  ><span>Choose who owns the reply and why.</span>
+                </li>
+                <li>
+                  <strong>Follow Up</strong
+                  ><span>Put a due time on the next action.</span>
+                </li>
+              </ol>
+              <div class="actions lead-controls">
+                <button id="advance-lead" class="button primary" disabled>
+                  Next Step</button
                 ><button id="replay" class="button secondary" disabled>
                   Replay
                 </button>
               </div>
-            </div>
-            <div class="demo-panel" aria-labelledby="inbox-title">
-              <h3 id="inbox-title">Dune &amp; Grain Inbox</h3>
-              <p id="inbox-status" role="status">Waiting for an enquiry.</p>
-              <ol class="inbox" id="inbox">
-                <li>Receive enquiry</li>
-                <li>Assign an owner</li>
-                <li>Create follow-up</li>
-              </ol>
             </div>
           </div>
         </div>
@@ -472,12 +638,18 @@
           </div>
           <div class="consulting-grid">
             <div class="choices" role="group" aria-label="Business problems">
-              <button data-scenario="0" aria-pressed="true">
-                Enquiries get missed</button
-              ><button data-scenario="1" aria-pressed="false">
-                We use too many tools</button
-              ><button data-scenario="2" aria-pressed="false">
-                Customers struggle to reach us
+              <button type="button" data-scenario="0" aria-pressed="true">
+                Quotes Go Cold After We Send Them</button
+              ><button type="button" data-scenario="1" aria-pressed="false">
+                Bookings Clash Or Customers Don’t Show</button
+              ><button type="button" data-scenario="2" aria-pressed="false">
+                Stock Counts Don’t Match The Shelf</button
+              ><button type="button" data-scenario="3" aria-pressed="false">
+                Jobs Get Stuck Waiting For Approval</button
+              ><button type="button" data-scenario="4" aria-pressed="false">
+                Customers Find Outdated Details Online</button
+              ><button type="button" data-scenario="5" aria-pressed="false">
+                We Can’t Tell Which Marketing Brings Sales
               </button>
             </div>
             <div class="demo-panel" id="scenario-output" aria-live="polite">
@@ -499,128 +671,290 @@
         aria-labelledby="coming-soon-title"
       >
         <h2 id="coming-soon-title">Coming Soon</h2>
-        <div class="upcoming-grid">
-          <article>
-            <h3>
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#apps"></use></svg
-              >Custom Apps
-            </h3>
-            <p>
-              Build a customer-facing app or an internal tool around a specific
-              business need.
-            </p>
-            <a
-              class="service-link"
-              href="#contact"
-              data-service="Custom Apps"
-              aria-label="Register interest in Custom Apps"
-              >Register interest
-              <span class="arrow out" aria-hidden="true"></span
-            ></a>
-          </article>
-          <article>
-            <h3>
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#spark"></use></svg
-              >AI Agents
-            </h3>
-            <p>Categorize requests and route them to the right team.</p>
-            <a
-              class="service-link"
-              href="#contact"
-              data-service="AI Agents"
-              aria-label="Register interest in AI Agents"
-              >Register interest
-              <span class="arrow out" aria-hidden="true"></span
-            ></a>
-          </article>
-          <article>
-            <h3>
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#assistant"></use></svg
-              >AI Receptionists
-            </h3>
-            <p>
-              Answer routine enquiries and take messages when your team is busy.
-            </p>
-            <a
-              class="service-link"
-              href="#contact"
-              data-service="AI Receptionists"
-              aria-label="Register interest in AI Receptionists"
-              >Register interest
-              <span class="arrow out" aria-hidden="true"></span
-            ></a>
-          </article>
-          <article>
-            <h3>
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#calendar"></use></svg
-              >Booking Integrations
-            </h3>
-            <p>
-              Show availability and let customers request or reserve a time from
-              your website.
-            </p>
-            <a
-              class="service-link"
-              href="#contact"
-              data-service="Booking Integrations"
-              aria-label="Register interest in Booking Integrations"
-              >Register interest
-              <span class="arrow out" aria-hidden="true"></span
-            ></a>
-          </article>
-          <article>
-            <h3>
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#tools"></use></svg
-              >More IT Solutions
-            </h3>
-            <p>
-              Tell us about a need outside these categories so we can explore it
-              with you.
-            </p>
-            <a
-              class="service-link"
-              href="#contact"
-              data-service="More IT Solutions"
-              aria-label="Register interest in More IT Solutions"
-              >Register interest
-              <span class="arrow out" aria-hidden="true"></span
-            ></a>
-          </article>
+        <div
+          class="upcoming-showcase"
+          aria-roledescription="carousel"
+          aria-label="Coming soon concepts"
+        >
+          <div class="upcoming-slides">
+            <article
+              class="upcoming-slide"
+              aria-roledescription="slide"
+              aria-label="1 of 5"
+            >
+              <div class="upcoming-copy">
+                <p class="eyebrow">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#apps"></use></svg
+                  >Custom Apps
+                </p>
+                <h3>Give Your Team One Place To Work</h3>
+                <p>
+                  A maintenance team opens a job, adds photos, and marks it
+                  complete from a phone. The office can see the update without
+                  calling the technician.
+                </p>
+                <a
+                  class="button secondary"
+                  href="#contact"
+                  data-service="Custom Apps"
+                  aria-label="Register interest in Custom Apps"
+                  >Register Interest
+                  <span class="arrow out" aria-hidden="true"></span
+                ></a>
+              </div>
+              <div class="concept-art" aria-hidden="true">
+                <div class="concept-device">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#apps"></use></svg
+                  ><strong>Job Board</strong>
+                  <ul>
+                    <li>AC service · Assigned</li>
+                    <li>Site photos · Uploaded</li>
+                    <li>Customer update · Ready</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article
+              class="upcoming-slide"
+              hidden
+              aria-roledescription="slide"
+              aria-label="2 of 5"
+            >
+              <div class="upcoming-copy">
+                <p class="eyebrow">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#spark"></use></svg
+                  >AI Agents
+                </p>
+                <h3>Get The Right Message To The Right Person</h3>
+                <p>
+                  A quote request arrives in a shared inbox. The assistant reads
+                  what it’s about, labels it, and routes it to the sales team
+                  for review.
+                </p>
+                <a
+                  class="button secondary"
+                  href="#contact"
+                  data-service="AI Agents"
+                  aria-label="Register interest in AI Agents"
+                  >Register Interest
+                  <span class="arrow out" aria-hidden="true"></span
+                ></a>
+              </div>
+              <div class="concept-art" aria-hidden="true">
+                <div class="concept-device">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#spark"></use></svg
+                  ><strong>Shared Inbox</strong>
+                  <ul>
+                    <li>New quote request</li>
+                    <li>Category · Sales</li>
+                    <li>Ready for team review</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article
+              class="upcoming-slide"
+              hidden
+              aria-roledescription="slide"
+              aria-label="3 of 5"
+            >
+              <div class="upcoming-copy">
+                <p class="eyebrow">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#assistant"></use></svg
+                  >AI Receptionists
+                </p>
+                <h3>Take Messages When You’re Busy</h3>
+                <p>
+                  When you’re with a customer or closed for the day, an
+                  assistant can answer routine questions and take a message for
+                  your team to return.
+                </p>
+                <a
+                  class="button secondary"
+                  href="#contact"
+                  data-service="AI Receptionists"
+                  aria-label="Register interest in AI Receptionists"
+                  >Register Interest
+                  <span class="arrow out" aria-hidden="true"></span
+                ></a>
+              </div>
+              <div class="concept-art" aria-hidden="true">
+                <div class="concept-device">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#assistant"></use></svg
+                  ><strong>Call Summary</strong>
+                  <ul>
+                    <li>After-hours enquiry</li>
+                    <li>Caller asks about pricing</li>
+                    <li>Callback requested</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article
+              class="upcoming-slide"
+              hidden
+              aria-roledescription="slide"
+              aria-label="4 of 5"
+            >
+              <div class="upcoming-copy">
+                <p class="eyebrow">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#calendar"></use></svg
+                  >Booking Integrations
+                </p>
+                <h3>Let Customers See What’s Available</h3>
+                <p>
+                  A customer checks open appointment times on your site and
+                  picks one. The booking goes to the same calendar your team
+                  already uses.
+                </p>
+                <a
+                  class="button secondary"
+                  href="#contact"
+                  data-service="Booking Integrations"
+                  aria-label="Register interest in Booking Integrations"
+                  >Register Interest
+                  <span class="arrow out" aria-hidden="true"></span
+                ></a>
+              </div>
+              <div class="concept-art" aria-hidden="true">
+                <div class="concept-device">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#calendar"></use></svg
+                  ><strong>Appointment Calendar</strong>
+                  <ul>
+                    <li>10:00 · Available</li>
+                    <li>11:30 · Reserved</li>
+                    <li>14:00 · Available</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article
+              class="upcoming-slide"
+              hidden
+              aria-roledescription="slide"
+              aria-label="5 of 5"
+            >
+              <div class="upcoming-copy">
+                <p class="eyebrow">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#tools"></use></svg
+                  >More IT Solutions
+                </p>
+                <h3>Fix The Task That Slows You Down</h3>
+                <p>
+                  If your team keeps copying the same details between tools,
+                  tell us where the work gets stuck. We can explore a simpler
+                  way to connect those steps.
+                </p>
+                <a
+                  class="button secondary"
+                  href="#contact"
+                  data-service="More IT Solutions"
+                  aria-label="Register interest in More IT Solutions"
+                  >Register Interest
+                  <span class="arrow out" aria-hidden="true"></span
+                ></a>
+              </div>
+              <div class="concept-art" aria-hidden="true">
+                <div class="concept-device">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#tools"></use></svg
+                  ><strong>Connected Tools</strong>
+                  <ul>
+                    <li>Website form</li>
+                    <li>Customer record</li>
+                    <li>Team task list</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="slide-controls">
+            <button
+              type="button"
+              id="slide-prev"
+              class="button secondary"
+              aria-label="Previous concept"
+            >
+              ←</button
+            ><span id="slide-position" role="status">1 / 5 · Custom Apps</span
+            ><button
+              type="button"
+              id="slide-next"
+              class="button secondary"
+              aria-label="Next concept"
+            >
+              →
+            </button>
+          </div>
         </div>
       </section>
       <section
@@ -630,6 +964,10 @@
       >
         <p class="eyebrow">The Process</p>
         <h2 id="process-title">How We Work</h2>
+        <p class="process-intro">
+          From the first conversation to launch, see what we build together and
+          where you get to make the decisions.
+        </p>
         <div class="process">
           <div class="process-steps" role="tablist" aria-label="Project phases">
             <button
@@ -671,12 +1009,28 @@
               tabindex="0"
             >
               <h3>Start With The Right Problem</h3>
+              <div class="process-banner">
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#consulting"></use>
+                </svg>
+                <div>
+                  <strong>Project Brief</strong>
+                  <p>Business goals → customer journey → agreed scope</p>
+                </div>
+              </div>
               <dl>
                 <div>
                   <dt>What Qimah Does</dt>
                   <dd>
-                    We map your customer journey and identify where people or
-                    information get stuck.
+                    We look at how customers find you, where they get stuck, and
+                    what your team handles manually. Together we decide what to
+                    fix first.
                   </dd>
                 </div>
                 <div>
@@ -696,12 +1050,28 @@
               hidden
             >
               <h3>Try The Experience Early</h3>
+              <div class="process-banner">
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#web"></use>
+                </svg>
+                <div>
+                  <strong>Working Prototype</strong>
+                  <p>First design → hands-on review → final approval</p>
+                </div>
+              </div>
               <dl>
                 <div>
                   <dt>What Qimah Does</dt>
                   <dd>
-                    We prototype the main journey and test it with realistic
-                    examples.
+                    We build a working version of the most important tasks, like
+                    asking for a quote or booking a visit. Then we test them on
+                    phones and desktop screens.
                   </dd>
                 </div>
                 <div>
@@ -722,6 +1092,21 @@
               hidden
             >
               <h3>Go Live With A Clear Handover</h3>
+              <div class="process-banner">
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#workflow"></use>
+                </svg>
+                <div>
+                  <strong>Launch Checklist</strong>
+                  <p>Live checks → team handover → next steps</p>
+                </div>
+              </div>
               <dl>
                 <div>
                   <dt>What Qimah Does</dt>
@@ -749,22 +1134,92 @@
             <p>
               Tell us what you want to improve and where you’d like to start.
             </p>
+            <div class="contact-brief">
+              <h3>What Would You Like To Improve?</h3>
+              <ul>
+                <li>Get found and attract new customers.</li>
+                <li>Make it easier for customers to reach you.</li>
+                <li>Save your team time on everyday tasks.</li>
+              </ul>
+              <p>
+                Tell us what’s happening today and what you’d like to change.
+                We’ll start there.
+              </p>
+            </div>
             <div class="phone-links" id="phone-links"></div>
           </div>
           <form id="contact-form">
-            <label for="service">Service</label
-            ><select name="service" id="service">
-              <option value="">General project enquiry</option>
-              <option>Website Design &amp; Development</option>
-              <option>NFC Solutions</option>
-              <option>Lead Automation</option>
-              <option>Business &amp; IT Consulting</option>
-              <option>Custom Apps</option>
-              <option>AI Agents</option>
-              <option>AI Receptionists</option>
-              <option>Booking Integrations</option>
-              <option>More IT Solutions</option></select
-            ><label for="contact-name">Your name</label
+            <div class="contact-service">
+              <span class="field-label">Service</span>
+              <details class="service-picker" id="service-picker">
+                <summary id="service-summary">
+                  <span id="service-value">General Project Enquiry</span>
+                </summary>
+                <fieldset class="service-options">
+                  <legend class="sr-only">Choose A Service</legend>
+                  <label
+                    ><input type="radio" name="service" value="" checked /><span
+                      >General Project Enquiry</span
+                    ></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="Website Design &amp; Development"
+                    /><span>Website Design &amp; Development</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="NFC Solutions"
+                    /><span>NFC Solutions</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="Lead Automation"
+                    /><span>Lead Automation</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="Business &amp; IT Consulting"
+                    /><span>Business &amp; IT Consulting</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="Custom Apps"
+                    /><span>Custom Apps</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="AI Agents"
+                    /><span>AI Agents</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="AI Receptionists"
+                    /><span>AI Receptionists</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="Booking Integrations"
+                    /><span>Booking Integrations</span></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="service"
+                      value="More IT Solutions"
+                    /><span>More IT Solutions</span></label
+                  >
+                </fieldset>
+              </details>
+            </div>
+            <label for="contact-name">Your name</label
             ><input
               id="contact-name"
               name="name"

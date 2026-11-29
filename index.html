@@ -103,15 +103,35 @@
         <div class="stage">
           <div class="stage-bar">
             <span class="concept">Interactive concept by Qimah</span>
-            <div class="segmented" role="group" aria-label="Preview layout">
-              <button data-layout="desktop" aria-pressed="true">Desktop</button
-              ><button data-layout="mobile" aria-pressed="false">Mobile</button>
+            <div
+              class="segmented device-switch"
+              role="group"
+              aria-label="Preview layout"
+            >
+              <button
+                data-layout="desktop"
+                aria-pressed="true"
+                aria-controls="browser"
+              >
+                <span class="device-icon monitor" aria-hidden="true"></span
+                >Desktop
+              </button>
+              <button
+                data-layout="mobile"
+                aria-pressed="false"
+                aria-controls="browser"
+              >
+                <span class="device-icon handset" aria-hidden="true"></span
+                >Mobile
+              </button>
             </div>
           </div>
           <div class="browser" id="browser" data-layout="desktop">
             <div class="browser-bar">
-              <span aria-hidden="true">● ● ●</span
-              ><span>duneandgrain.example</span>
+              <span class="browser-lights" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+              <span>duneandgrain.example</span>
             </div>
             <div class="studio">
               <div class="studio-nav">
@@ -196,15 +216,19 @@
             <span class="arrow out" aria-hidden="true"></span
           ></a>
         </div>
-        <div class="stage nfc-stage">
+        <div class="stage nfc-stage" data-tap-state="ready">
           <div class="stage-bar">
             <span class="concept">Interactive concept by Qimah</span>
+            <span class="nfc-status" id="nfc-status" role="status"
+              >Ready to tap</span
+            >
           </div>
           <div class="nfc-demo">
             <div class="tap-area">
               <div class="nfc-card" aria-hidden="true">
                 <div>
-                  <span>Dune &amp; Grain</span><span class="signal">)))</span>
+                  <span>Dune &amp; Grain</span
+                  ><span class="signal"><i></i><i></i><i></i></span>
                 </div>
                 <small>INTERIORS STUDIO</small><strong>Dubai, UAE</strong>
               </div>
@@ -214,7 +238,7 @@
                 aria-controls="phone-screen"
                 aria-expanded="false"
               >
-                Simulate a tap
+                <span id="tap-label">Simulate a tap</span>
                 <span class="arrow out" aria-hidden="true"></span>
               </button>
             </div>
@@ -222,8 +246,10 @@
               <span class="camera" aria-hidden="true"></span>
               <div id="phone-screen" class="phone-screen">
                 <div class="phone-idle" id="phone-idle">
-                  <span class="tap-symbol" aria-hidden="true">)))</span
-                  ><strong>Ready to tap</strong>
+                  <span class="reader" aria-hidden="true"
+                    ><span class="signal"><i></i><i></i><i></i></span
+                  ></span>
+                  <strong>Hold near reader</strong>
                   <p>Simulate bringing the card close to this phone.</p>
                 </div>
                 <div id="phone-profile" hidden>

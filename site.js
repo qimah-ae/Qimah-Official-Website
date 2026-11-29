@@ -10,13 +10,12 @@ function selectButton(group, selected) {
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const layoutButtons = all(".device-switch button");
 const preview = byId("browser");
-const studio = preview.querySelector(".studio");
 let frameMotion;
-let studioMotion;
+let outgoingPreview;
 
 function stopPreviewMotion() {
   frameMotion?.cancel();
-  studioMotion?.cancel();
+  outgoingPreview?.remove();
 }
 
 for (const button of layoutButtons) {
@@ -25,35 +24,62 @@ for (const button of layoutButtons) {
     if (preview.dataset.layout === nextLayout) return;
 
     const before = preview.getBoundingClientRect();
-    const oldRadius = getComputedStyle(preview).borderRadius;
+    const beforeStyle = getComputedStyle(preview);
+    const oldRadius = beforeStyle.borderRadius;
+    const oldBorder = beforeStyle.borderWidth;
+    const canAnimate = !reducedMotion.matches && preview.animate;
     stopPreviewMotion();
+
+    if (canAnimate) {
+      // Keep the previous composition visible while the new layout reflows.
+      outgoingPreview = preview.cloneNode(true);
+      outgoingPreview.removeAttribute("id");
+      outgoingPreview
+        .querySelectorAll("[id]")
+        .forEach((node) => node.removeAttribute("id"));
+      outgoingPreview.inert = true;
+      outgoingPreview.setAttribute("aria-hidden", "true");
+      outgoingPreview.classList.add("preview-outgoing");
+      outgoingPreview.style.width = `${before.width}px`;
+    }
+
     preview.dataset.layout = nextLayout;
     selectButton(layoutButtons, button);
-    if (reducedMotion.matches || !preview.animate) return;
+    if (!canAnimate) return;
 
     const after = preview.getBoundingClientRect();
+    const afterStyle = getComputedStyle(preview);
+    const timing = { duration: 680, easing: "cubic-bezier(.45, 0, .2, 1)" };
     frameMotion = preview.animate(
       [
         {
           width: `${before.width}px`,
           height: `${before.height}px`,
           borderRadius: oldRadius,
+          borderWidth: oldBorder,
         },
         {
           width: `${after.width}px`,
           height: `${after.height}px`,
-          borderRadius: getComputedStyle(preview).borderRadius,
+          borderRadius: afterStyle.borderRadius,
+          borderWidth: afterStyle.borderWidth,
         },
       ],
-      { duration: 520, easing: "cubic-bezier(.22, .8, .24, 1)" },
+      timing,
     );
-    studioMotion = studio.animate(
-      [
-        { opacity: 0.55, transform: "translateY(8px)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      { duration: 410, easing: "ease-out" },
-    );
+    preview.append(outgoingPreview);
+    const snapshot = outgoingPreview;
+    snapshot
+      .animate(
+        [
+          { opacity: 1 },
+          { opacity: 1, offset: 0.12 },
+          { opacity: 0, offset: 0.8 },
+          { opacity: 0 },
+        ],
+        timing,
+      )
+      .addEventListener("finish", () => snapshot.remove(), { once: true });
   });
 }
 
@@ -95,21 +121,19 @@ const idlePhone = byId("phone-idle");
 const tapStatus = byId("nfc-status");
 let cardMotion;
 let cardReturn;
-let profileReveal;
 
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) {
     stopPreviewMotion();
     cardMotion?.finish();
     cardReturn?.cancel();
-    profileReveal?.cancel();
   }
 });
 
 tap.addEventListener("click", async () => {
   if (tapStage.dataset.tapState === "reading") return;
 
-  const firstTap = phoneProfile.hidden;
+  const firstTap = phoneProfile.inert;
   tapStage.dataset.tapState = "reading";
   tap.setAttribute("aria-disabled", "true");
   tapStatus.textContent = firstTap
@@ -132,7 +156,7 @@ tap.addEventListener("click", async () => {
         { transform: startTransform, filter: "brightness(1)" },
         { transform: contactTransform, filter: "brightness(1.28)" },
       ],
-      { duration: 430, easing: "cubic-bezier(.25, .7, .25, 1)", fill: "both" },
+      { duration: 520, easing: "cubic-bezier(.4, 0, .24, 1)", fill: "both" },
     );
     await cardMotion.finished;
     cardMotion.cancel();
@@ -146,31 +170,20 @@ tap.addEventListener("click", async () => {
             filter: "brightness(1)",
           },
         ],
-        { duration: 460, easing: "cubic-bezier(.2, .75, .2, 1)" },
+        { duration: 560, easing: "cubic-bezier(.32, 0, .24, 1)" },
       );
     }
   }
 
-  idlePhone.hidden = true;
-  phoneProfile.hidden = false;
+  idlePhone.inert = true;
+  phoneProfile.inert = false;
   tapStage.dataset.tapState = "connected";
   tap.setAttribute("aria-expanded", "true");
   tap.removeAttribute("aria-disabled");
   byId("tap-label").textContent = "Tap again";
   tapStatus.textContent = "Card read · Profile open";
-  if (firstTap) {
-    if (!reducedMotion.matches) {
-      profileReveal = phoneProfile.animate?.(
-        [
-          { opacity: 0, transform: "translateY(16px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 300, easing: "ease-out" },
-      );
-    }
-    if (document.activeElement === tap) {
-      phoneProfile.querySelector("button").focus();
-    }
+  if (firstTap && document.activeElement === tap) {
+    phoneProfile.querySelector("button").focus();
   }
 });
 

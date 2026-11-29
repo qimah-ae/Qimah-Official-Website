@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Qimah builds websites, NFC experiences and lead workflows for growing businesses. Try the service demos."
+    />
+    <title>Qimah — Elevating ideas to new heights</title>
+    <link rel="icon" href="assets/qimah.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="contact-config.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top"
+          ><img src="assets/qimah.svg" alt="" width="40" height="34" />Qimah</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#website">Services</a><a href="#process">How we work</a
+          ><a class="nav-contact" href="#contact"
+            >Contact <span class="arrow out" aria-hidden="true"></span
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span></span> Digital solutions for growing businesses
+            </p>
+            <h1 id="hero-heading">
+              Elevating ideas<br />to <em>new heights.</em>
+            </h1>
+            <p class="intro">
+              Websites, smart contact experiences, and simpler workflows that
+              help your business take the next step.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#contact" data-service=""
+                >Discuss your project
+                <span class="arrow out" aria-hidden="true"></span></a
+              ><a class="button secondary" href="#website"
+                >Explore the demos <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+          <div class="hero-art">
+            <span class="orbit orbit-one"></span
+            ><span class="orbit orbit-two"></span
+            ><span class="orbit orbit-three"></span
+            ><img src="assets/qimah.svg" alt="" width="350" height="288" />
+            <div class="nameplate">
+              <span lang="ar" dir="rtl">قِمّة</span><span>PEAK / SUMMIT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="shell service-index">
+        <nav aria-label="Service demos">
+          <a href="#website"
+            >Websites
+            <span class="arrow down-right" aria-hidden="true"></span></a
+          ><a href="#nfc"
+            >NFC solutions
+            <span class="arrow down-right" aria-hidden="true"></span></a
+          ><a href="#automation"
+            >Lead automation
+            <span class="arrow down-right" aria-hidden="true"></span></a
+          ><a href="#consulting"
+            >Consulting <span class="arrow down-right" aria-hidden="true"></span
+          ></a>
+        </nav>
+      </div>
+      <section
+        class="shell section"
+        id="website"
+        aria-labelledby="website-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / Web</p>
+            <h2 id="website-title">Website Design &amp; Development</h2>
+            <p>
+              Explore a Dubai interiors studio, switch layouts, and try the
+              quote request from a customer’s point of view.
+            </p>
+          </div>
+          <a
+            class="service-link"
+            href="#contact"
+            data-service="Website Design & Development"
+            >Discuss this service
+            <span class="arrow out" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="stage">
+          <div class="stage-bar">
+            <span class="concept">Interactive concept by Qimah</span>
+            <div class="segmented" role="group" aria-label="Preview layout">
+              <button data-layout="desktop" aria-pressed="true">Desktop</button
+              ><button data-layout="mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+          <div class="browser" id="browser" data-layout="desktop">
+            <div class="browser-bar">
+              <span aria-hidden="true">● ● ●</span
+              ><span>duneandgrain.example</span>
+            </div>
+            <div class="studio">
+              <div class="studio-nav">
+                <button data-page="home" class="studio-brand">
+                  Dune &amp; Grain</button
+                ><button data-page="services">Services</button
+                ><button data-page="quote">Request a quote</button>
+              </div>
+              <div id="studio-home" class="studio-page">
+                <div class="studio-copy">
+                  <p class="studio-label">INTERIORS STUDIO · DUBAI</p>
+                  <h3>Spaces made<br />to feel like home.</h3>
+                  <p>Considered interiors for everyday living.</p>
+                  <button class="studio-button" data-page="services">
+                    Explore services →
+                  </button>
+                </div>
+                <div
+                  class="studio-photo"
+                  role="img"
+                  aria-label="A sunlit contemporary villa living room"
+                ></div>
+              </div>
+              <div
+                id="studio-services"
+                class="studio-page studio-content"
+                hidden
+              >
+                <h3>Studio services</h3>
+                <div class="studio-services">
+                  <article>
+                    <h4>Villa design</h4>
+                    <p>
+                      Room layouts, material palettes and lighting for a
+                      complete home.
+                    </p>
+                  </article>
+                  <article>
+                    <h4>Apartment styling</h4>
+                    <p>
+                      Furniture, finishes and accents for a space you already
+                      live in.
+                    </p>
+                  </article>
+                  <article>
+                    <h4>Design consultation</h4>
+                    <p>
+                      A focused session to plan one room or weigh renovation
+                      options.
+                    </p>
+                  </article>
+                </div>
+                <button class="studio-button" data-page="quote">
+                  Request a quote →
+                </button>
+              </div>
+              <div id="studio-quote" class="studio-page studio-content" hidden>
+                <h3>Request a quote</h3>
+                <dl id="web-sample" class="sample"></dl>
+                <button class="studio-button" id="web-send">
+                  Send sample enquiry →</button
+                ><a class="studio-inline" href="#automation"
+                  >See the business inbox ↓</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="shell section" id="nfc" aria-labelledby="nfc-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / Tap</p>
+            <h2 id="nfc-title">NFC Solutions</h2>
+            <p>
+              Turn a physical card into a business profile customers can use in
+              one tap.
+            </p>
+          </div>
+          <a class="service-link" href="#contact" data-service="NFC Solutions"
+            >Discuss this service
+            <span class="arrow out" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="stage nfc-stage">
+          <div class="stage-bar">
+            <span class="concept">Interactive concept by Qimah</span>
+          </div>
+          <div class="nfc-demo">
+            <div class="tap-area">
+              <div class="nfc-card" aria-hidden="true">
+                <div>
+                  <span>Dune &amp; Grain</span><span class="signal">)))</span>
+                </div>
+                <small>INTERIORS STUDIO</small><strong>Dubai, UAE</strong>
+              </div>
+              <button
+                class="button primary"
+                id="tap"
+                aria-controls="phone-screen"
+                aria-expanded="false"
+              >
+                Simulate a tap
+                <span class="arrow out" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="phone">
+              <span class="camera" aria-hidden="true"></span>
+              <div id="phone-screen" class="phone-screen">
+                <div class="phone-idle" id="phone-idle">
+                  <span class="tap-symbol" aria-hidden="true">)))</span
+                  ><strong>Ready to tap</strong>
+                  <p>Simulate bringing the card close to this phone.</p>
+                </div>
+                <div id="phone-profile" hidden>
+                  <div class="phone-cover"></div>
+                  <div class="phone-content">
+                    <strong>Dune &amp; Grain</strong>
+                    <p>Interiors studio · Dubai</p>
+                    <div
+                      class="phone-actions"
+                      role="group"
+                      aria-label="Profile actions"
+                    >
+                      <button data-profile="services" aria-pressed="false">
+                        View services</button
+                      ><button data-profile="contact" aria-pressed="false">
+                        Save contact</button
+                      ><button data-profile="directions" aria-pressed="false">
+                        Get directions
+                      </button>
+                    </div>
+                    <div
+                      class="phone-result"
+                      id="phone-result"
+                      aria-live="polite"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="shell section"
+        id="automation"
+        aria-labelledby="automation-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 / Follow up</p>
+            <h2 id="automation-title">Lead Automation</h2>
+            <p>
+              Send the studio’s sample quote request and follow it from inbox to
+              assignment to follow-up.
+            </p>
+          </div>
+          <a class="service-link" href="#contact" data-service="Lead Automation"
+            >Discuss this service
+            <span class="arrow out" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="stage">
+          <div class="stage-bar">
+            <span class="concept">Interactive concept by Qimah</span
+            ><span class="simulation">Simulation only</span>
+          </div>
+          <div class="automation-grid">
+            <div class="demo-panel">
+              <h3>Sample quote request</h3>
+              <dl class="sample" id="automation-sample"></dl>
+              <div class="actions">
+                <button id="send" class="button primary">
+                  Send sample enquiry</button
+                ><button id="replay" class="button secondary" disabled>
+                  Replay
+                </button>
+              </div>
+            </div>
+            <div class="demo-panel" aria-labelledby="inbox-title">
+              <h3 id="inbox-title">Dune &amp; Grain inbox</h3>
+              <p id="inbox-status" role="status">Waiting for an enquiry.</p>
+              <ol class="inbox" id="inbox">
+                <li>Receive enquiry</li>
+                <li>Assign an owner</li>
+                <li>Create follow-up</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="shell section"
+        id="consulting"
+        aria-labelledby="consulting-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 / Simplify</p>
+            <h2 id="consulting-title">Business &amp; IT Consulting</h2>
+            <p>
+              Choose a problem to see the current workflow and what Qimah might
+              recommend after a review.
+            </p>
+          </div>
+          <a
+            class="service-link"
+            href="#contact"
+            data-service="Business & IT Consulting"
+            >Discuss this service
+            <span class="arrow out" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="stage">
+          <div class="stage-bar">
+            <span class="concept">Interactive concept by Qimah</span>
+          </div>
+          <div class="consulting-grid">
+            <div class="choices" role="group" aria-label="Business problems">
+              <button data-scenario="0" aria-pressed="true">
+                Enquiries get missed</button
+              ><button data-scenario="1" aria-pressed="false">
+                We use too many tools</button
+              ><button data-scenario="2" aria-pressed="false">
+                Customers struggle to reach us
+              </button>
+            </div>
+            <div class="demo-panel" id="scenario-output" aria-live="polite">
+              <h3>Current workflow</h3>
+              <p id="current-workflow"></p>
+              <h3>What Qimah might recommend</h3>
+              <p id="recommended-workflow"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="shell section"
+        id="process"
+        aria-labelledby="process-title"
+      >
+        <p class="eyebrow">The process</p>
+        <h2 id="process-title">How we work</h2>
+        <div class="process">
+          <details name="work-step" open>
+            <summary>Understand</summary>
+            <div>
+              <p>
+                <strong>We</strong> map your customer journey and identify where
+                people or information get stuck.
+              </p>
+              <p>
+                <strong>You</strong> review the scope, priorities, and what
+                success looks like.
+              </p>
+            </div>
+          </details>
+          <details name="work-step">
+            <summary>Build</summary>
+            <div>
+              <p>
+                <strong>We</strong> prototype the main journey and test it with
+                realistic examples.
+              </p>
+              <p>
+                <strong>You</strong> try the prototype and approve the design
+                and workflow before launch.
+              </p>
+            </div>
+          </details>
+          <details name="work-step">
+            <summary>Launch</summary>
+            <div>
+              <p>
+                <strong>We</strong> check the live experience, connect the
+                agreed tools, and hand over the setup.
+              </p>
+              <p>
+                <strong>You</strong> approve the release and review the handover
+                with your team.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-grid">
+          <div>
+            <p class="eyebrow">Contact Qimah</p>
+            <h2 id="contact-title">Discuss your project</h2>
+            <p>
+              Tell us what you want to improve and where you’d like to start.
+            </p>
+            <div class="phone-links" id="phone-links"></div>
+          </div>
+          <form id="contact-form">
+            <label for="service">Service</label
+            ><select name="service" id="service">
+              <option value="">General project enquiry</option>
+              <option>Website Design &amp; Development</option>
+              <option>NFC Solutions</option>
+              <option>Lead Automation</option>
+              <option>Business &amp; IT Consulting</option></select
+            ><label for="contact-name">Your name</label
+            ><input
+              id="contact-name"
+              name="name"
+              autocomplete="name"
+              required
+            /><label for="contact-email">Your email</label
+            ><input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            /><label for="project">What are you working on?</label
+            ><textarea id="project" name="project" rows="4" required></textarea
+            ><button class="button contact-button" id="contact-submit">
+              Continue to WhatsApp
+            </button>
+            <p id="contact-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <a class="wordmark" href="#top"
+          ><img src="assets/qimah.svg" alt="" width="35" height="29" />Qimah</a
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

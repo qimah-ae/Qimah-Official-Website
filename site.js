@@ -8,53 +8,6 @@ function selectButton(group, selected) {
 }
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let cancelArrival = () => {};
-
-function navigateTo(section, focusTarget) {
-  const heading = byId(section.getAttribute("aria-labelledby")) || section;
-  const destination = section.id === "top" ? section : heading;
-  const hash = `#${section.id}`;
-  const direction = destination.getBoundingClientRect().top < 0 ? -1 : 1;
-  cancelArrival();
-  if (location.hash !== hash) history.pushState(null, "", hash);
-  const focus = focusTarget || heading;
-  if (!focus.matches("input, select, button, a")) focus.tabIndex = -1;
-  focus.focus({ preventScroll: true });
-
-  if (!reducedMotion.matches) {
-    const controller = new AbortController();
-    const arrive = () => {
-      cancelArrival();
-      const top = heading.getBoundingClientRect().top;
-      if (top >= 0 && top < innerHeight * 0.7) {
-        heading.animate?.(
-          [
-            {
-              transform: `translateY(${direction * -9}px)`,
-              textShadow: "0 0 28px #6bc8ffb0",
-            },
-            { transform: "none", textShadow: "0 0 0 transparent" },
-          ],
-          { duration: 340, easing: "cubic-bezier(.22,.65,.27,1)" },
-        );
-      }
-    };
-    const fallback = setTimeout(arrive, 850);
-    cancelArrival = () => {
-      clearTimeout(fallback);
-      controller.abort();
-    };
-    document.addEventListener("scrollend", arrive, {
-      once: true,
-      signal: controller.signal,
-    });
-  }
-  destination.scrollIntoView({
-    behavior: reducedMotion.matches ? "instant" : "smooth",
-    block: "start",
-  });
-}
-
 const layoutButtons = all(".device-switch button");
 const preview = byId("browser");
 let frameMotion;
@@ -136,21 +89,10 @@ for (const button of all("[data-page]")) {
   button.addEventListener("click", () => {
     stopPreviewMotion();
     const target = byId(`studio-${button.dataset.page}`);
-    for (const page of all(".studio-page")) {
-      page.hidden = page.inert = page !== target;
-    }
-    if (!reducedMotion.matches) {
-      target.animate?.(
-        [
-          { opacity: 0.62, transform: "translateY(4px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 280, easing: "ease-out" },
-      );
-    }
+    for (const page of all(".studio-page")) page.hidden = page !== target;
     const heading = target.querySelector("h3");
     heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    heading.focus();
   });
 }
 
@@ -172,66 +114,84 @@ for (const id of ["web-sample", "automation-sample"]) {
 
 const tap = byId("tap");
 const tapStage = tap.closest(".nfc-stage");
+const card = tapStage.querySelector(".nfc-card");
+const reader = tapStage.querySelector(".reader");
 const phoneProfile = byId("phone-profile");
 const idlePhone = byId("phone-idle");
 const tapStatus = byId("nfc-status");
-const resetTap = byId("reset-tap");
-let revealCard;
+let cardMotion;
+let cardReturn;
 
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) {
     stopPreviewMotion();
-    revealCard?.();
-    cancelArrival();
+    cardMotion?.finish();
+    cardReturn?.cancel();
   }
 });
 
-tap.addEventListener("click", () => {
-  if (tapStage.dataset.tapState !== "ready") return;
+tap.addEventListener("click", async () => {
+  if (tapStage.dataset.tapState === "reading") return;
 
+  const firstTap = phoneProfile.inert;
   tapStage.dataset.tapState = "reading";
   tap.setAttribute("aria-disabled", "true");
-  tapStatus.textContent = "Reading the card…";
+  tapStatus.textContent = firstTap
+    ? "Reading the card…"
+    : "Reading the card again…";
 
-  const timer = setTimeout(() => revealCard?.(), 240);
-  revealCard = () => {
-    clearTimeout(timer);
-    revealCard = null;
-    idlePhone.inert = true;
-    phoneProfile.inert = false;
-    tapStage.dataset.tapState = "connected";
-    tap.setAttribute("aria-expanded", "true");
-    tapStatus.textContent = "Card read · Profile open";
-    resetTap.disabled = false;
-    if (document.activeElement === tap) {
-      phoneProfile.querySelector("button").focus({ preventScroll: true });
+  if (!reducedMotion.matches && card.animate) {
+    const startTransform = getComputedStyle(card).transform;
+    cardReturn?.cancel();
+    const from = card.getBoundingClientRect();
+    const to = (
+      firstTap ? reader : phoneProfile.querySelector(".phone-cover")
+    ).getBoundingClientRect();
+    // Aim at the edge of the reader so the phone remains visible at contact.
+    const x = to.left + to.width * 0.14 - (from.left + from.width / 2);
+    const y = to.top + to.height * 0.45 - (from.top + from.height / 2);
+    const contactTransform = `translate(${x}px, ${y}px) rotate(7deg) scale(.76)`;
+    cardMotion = card.animate(
+      [
+        { transform: startTransform, filter: "brightness(1)" },
+        { transform: contactTransform, filter: "brightness(1.28)" },
+      ],
+      { duration: 520, easing: "cubic-bezier(.4, 0, .24, 1)", fill: "both" },
+    );
+    await cardMotion.finished;
+    cardMotion.cancel();
+    cardMotion = null;
+    if (!reducedMotion.matches) {
+      cardReturn = card.animate(
+        [
+          { transform: contactTransform, filter: "brightness(1.28)" },
+          {
+            transform: getComputedStyle(card).transform,
+            filter: "brightness(1)",
+          },
+        ],
+        { duration: 560, easing: "cubic-bezier(.32, 0, .24, 1)" },
+      );
     }
-  };
-  if (reducedMotion.matches) revealCard();
-});
+  }
 
-resetTap.addEventListener("click", () => {
-  tapStage.dataset.tapState = "ready";
-  idlePhone.inert = false;
-  phoneProfile.inert = true;
-  tap.setAttribute("aria-expanded", "false");
+  idlePhone.inert = true;
+  phoneProfile.inert = false;
+  tapStage.dataset.tapState = "connected";
+  tap.setAttribute("aria-expanded", "true");
   tap.removeAttribute("aria-disabled");
-  tapStatus.textContent = "Ready to tap";
-  byId("phone-result").textContent = "";
-  contactSaved = false;
-  for (const button of profileActions)
-    button.setAttribute("aria-pressed", "false");
-  phoneProfile.querySelector('[data-profile="contact"]').textContent =
-    "Save contact";
-  tap.focus({ preventScroll: true });
-  resetTap.disabled = true;
+  byId("tap-label").textContent = "Tap again";
+  tapStatus.textContent = "Card read · Profile open";
+  if (firstTap && document.activeElement === tap) {
+    phoneProfile.querySelector("button").focus();
+  }
 });
 
 const profileActions = all("[data-profile]");
 const profileResults = {
   services: "Villa design · Apartment styling · Design consultation",
   directions:
-    "Sample route: Alserkal Avenue, 17th Street → courtyard → concept studio.",
+    "Sample route: Enter Alserkal Avenue from 17th Street, then follow the courtyard signs to the concept studio.",
 };
 let contactSaved = false;
 for (const button of profileActions) {
@@ -301,7 +261,9 @@ send.addEventListener("click", startEnquiry);
 replay.addEventListener("click", startEnquiry);
 webSend.addEventListener("click", () => {
   startEnquiry();
-  navigateTo(byId("automation"));
+  location.hash = "automation";
+  inboxStatus.tabIndex = -1;
+  inboxStatus.focus({ preventScroll: true });
 });
 
 const scenarios = [
@@ -326,18 +288,7 @@ function showScenario(button) {
   byId("recommended-workflow").textContent = recommendation;
 }
 for (const button of scenarioButtons) {
-  button.addEventListener("click", () => {
-    if (button.getAttribute("aria-pressed") === "true") return;
-    showScenario(button);
-    const comparison = byId("scenario-output");
-    if (!reducedMotion.matches) {
-      comparison.getAnimations?.().forEach((animation) => animation.cancel());
-      comparison.animate?.([{ opacity: 0.6 }, { opacity: 1 }], {
-        duration: 280,
-        easing: "ease-out",
-      });
-    }
-  });
+  button.addEventListener("click", () => showScenario(button));
 }
 showScenario(scenarioButtons[0]);
 
@@ -371,26 +322,13 @@ for (const [index, tab] of processTabs.entries()) {
 
 const serviceSelect = byId("service");
 const contactStatus = byId("contact-status");
-for (const link of all('a[href^="#"]:not(.skip)')) {
-  link.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    const section = byId(link.hash.slice(1));
-    if (!section) return;
-    event.preventDefault();
-
-    if (section.id === "contact" && link.hasAttribute("data-service")) {
+for (const link of all("a[href='#contact']")) {
+  link.addEventListener("click", () => {
+    if (link.hasAttribute("data-service")) {
       serviceSelect.value = link.dataset.service;
       contactStatus.textContent = "";
     }
-    navigateTo(section, section.id === "contact" ? serviceSelect : null);
+    serviceSelect.focus({ preventScroll: true });
   });
 }
 

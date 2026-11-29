@@ -831,33 +831,91 @@ button[aria-pressed="true"] {
   font-weight: 600;
 }
 .process {
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  align-items: start;
-}
-.process details {
-  background: var(--panel);
+  margin-top: 24px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, #0d1a2e, #0d1a2ee8 55%, #0d1a2e9c),
+    url("assets/summit.webp") 75% 57% / cover #0d1a2e;
 }
-.process details[open] {
-  border-color: #70a5d1;
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: clamp(8px, 2vw, 22px);
+  padding: 5px;
+  background: #081323;
+  border: 1px solid #2b4663;
+  border-radius: 17px;
 }
-.process summary {
-  cursor: pointer;
-  font-weight: 700;
-  min-height: 48px;
-  padding: 12px;
-}
-.process details div {
-  padding: 0 12px 12px;
+.process-steps button {
+  min-height: 50px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-weight: 650;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
-.process details p + p {
-  margin-top: 9px;
+.process-steps button span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.73em;
+  margin-inline-end: 0.45em;
+}
+.process-steps button[aria-selected="true"] {
+  background: #1d3d5c;
+  border-color: #577b9d;
+  color: var(--text);
+}
+.process-steps button:hover {
+  border-color: #577b9d;
+}
+.process-body {
+  padding: clamp(14px, 4vw, 44px);
+  min-height: 230px;
+}
+.process-panel {
+  animation: reveal-process 280ms ease both;
+}
+@keyframes reveal-process {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.process-panel h3 {
+  font-size: clamp(1.5rem, 3.5vw, 2.65rem);
+  letter-spacing: -0.045em;
+  max-width: 520px;
+}
+.process-panel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 30px;
+  max-width: 670px;
+  margin: 22px 0 0;
+}
+.process-panel dl div {
+  border-top: 1px solid #537493;
+  padding-top: 10px;
+}
+.process-panel dt {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+.process-panel dd {
+  color: var(--muted);
+  margin: 5px 0 0;
 }
 .contact {
   margin-top: clamp(62px, 9vw, 112px);
@@ -893,6 +951,54 @@ button[aria-pressed="true"] {
   border-radius: 7px;
   padding: 7px 9px;
   margin-bottom: 4px;
+}
+.contact select {
+  appearance: none;
+  border-radius: 14px;
+  min-height: 50px;
+  padding-inline: 14px 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #ffce9d 50%),
+    linear-gradient(135deg, #ffce9d 50%, transparent 50%);
+  background-position:
+    right 19px center,
+    right 14px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+@supports (appearance: base-select) {
+  .contact select,
+  .contact select::picker(select) {
+    appearance: base-select;
+  }
+  .contact select {
+    padding-inline: 14px;
+    background-image: none;
+  }
+  .contact select::picker-icon,
+  .contact option::checkmark {
+    color: #ffce9d;
+  }
+  .contact select::picker(select) {
+    margin-block: 6px;
+    border: 1px solid #756370;
+    border-radius: 14px;
+    padding: 5px;
+    background: #1e1924;
+    color: var(--text);
+    box-shadow: 0 14px 35px #0008;
+  }
+  .contact option {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .contact option:checked,
+  .contact option:hover,
+  .contact option:focus-visible {
+    background: #392b39;
+  }
 }
 .contact-button {
   background: #ffce9d;
@@ -992,7 +1098,6 @@ button[aria-pressed="true"] {
   }
   .automation-grid,
   .consulting-grid,
-  .process,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -1043,6 +1148,19 @@ button[aria-pressed="true"] {
   .phone-actions button {
     padding-inline: 6px;
     font-size: 0.76rem;
+  }
+}
+@media (max-width: 540px) {
+  .process-steps button {
+    font-size: 0.82rem;
+    padding-inline: 4px;
+  }
+  .process-steps button span {
+    display: block;
+    margin-inline-end: 0;
+  }
+  .process-panel dl {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 360px) {

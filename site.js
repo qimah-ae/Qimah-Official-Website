@@ -292,6 +292,34 @@ for (const button of scenarioButtons) {
 }
 showScenario(scenarioButtons[0]);
 
+const processTabs = [...all(".process-steps [role='tab']")];
+
+function openProcessStep(selected) {
+  for (const tab of processTabs) {
+    const active = tab === selected;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    byId(tab.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+
+for (const [index, tab] of processTabs.entries()) {
+  tab.addEventListener("click", () => openProcessStep(tab));
+  tab.addEventListener("keydown", (event) => {
+    const destinations = {
+      ArrowRight: (index + 1) % processTabs.length,
+      ArrowLeft: (index - 1 + processTabs.length) % processTabs.length,
+      Home: 0,
+      End: processTabs.length - 1,
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const next = processTabs[destinations[event.key]];
+    openProcessStep(next);
+    next.focus();
+  });
+}
+
 const serviceSelect = byId("service");
 const contactStatus = byId("contact-status");
 for (const link of all("a[href='#contact']")) {

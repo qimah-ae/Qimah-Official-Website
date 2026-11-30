@@ -9,6 +9,28 @@ function selectButton(group, selected) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+if (document.documentElement.classList.contains("site-entering")) {
+  const lines = [
+    "Elevating You To The Top",
+    "Few Make It To The Summit. Keep Climbing.",
+    "See Your Business From A Higher Perspective",
+    "Every Summit Starts With A First Step",
+    "Great Ideas Deserve Higher Ground",
+    "The View Changes When You Aim Higher",
+  ];
+  let index = Math.floor(Math.random() * lines.length);
+  try {
+    const previous = sessionStorage.getItem("qimah-intro-line");
+    if (previous !== null && lines[Number(previous)]) {
+      index = (Number(previous) + 1) % lines.length;
+    }
+    sessionStorage.setItem("qimah-intro-line", String(index));
+  } catch {
+    // The introduction still works when browser storage is unavailable.
+  }
+  byId("intro-line").textContent = lines[index];
+}
+
 const scrollCurtain = document.querySelector(".scroll-curtain");
 
 function updateScrollCurtain() {
@@ -25,6 +47,82 @@ window.addEventListener("resize", updateScrollCurtain);
 if ("ResizeObserver" in window)
   new ResizeObserver(updateScrollCurtain).observe(document.body);
 updateScrollCurtain();
+
+const revealTargets = all(
+  ".service-directory, .section-head, .section > .stage, .upcoming-showcase, .process, .contact-grid",
+);
+
+if ("IntersectionObserver" in window && Element.prototype.animate) {
+  const initialized = new WeakSet();
+  const reveals = new Map();
+  let previousY = scrollY;
+  let scrollDirection = 1;
+  let lastScroll = -Infinity;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = scrollY;
+      if (y === previousY) return;
+      scrollDirection = Math.sign(y - previousY);
+      previousY = y;
+      lastScroll = performance.now();
+    },
+    { passive: true },
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!initialized.has(target)) {
+          initialized.add(target);
+          continue;
+        }
+        if (
+          !isIntersecting ||
+          reveals.has(target) ||
+          reducedMotion.matches ||
+          performance.now() - lastScroll > 220 ||
+          target.contains(document.activeElement)
+        )
+          continue;
+
+        const animation = target.animate(
+          [
+            {
+              opacity: 0.5,
+              transform: `translateY(${scrollDirection * 21}px) scale(.985)`,
+            },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: 460,
+            easing: "cubic-bezier(.2,.74,.24,1)",
+            id: "scroll-reveal",
+          },
+        );
+        reveals.set(target, animation);
+        const cleanup = () => {
+          if (reveals.get(target) === animation) reveals.delete(target);
+        };
+        animation.addEventListener("finish", cleanup, { once: true });
+        animation.addEventListener("cancel", cleanup, { once: true });
+      }
+    },
+    { rootMargin: "-72px 0px -12% 0px" },
+  );
+
+  for (const target of revealTargets) {
+    observer.observe(target);
+    target.addEventListener("focusin", () => reveals.get(target)?.cancel());
+  }
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      for (const animation of reveals.values()) animation.cancel();
+    }
+  });
+}
 
 let cancelArrival = () => {};
 

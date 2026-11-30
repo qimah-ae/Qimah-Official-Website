@@ -2147,54 +2147,6 @@ body:has(.contact form :focus) .scroll-curtain {
   }
 }
 
-.mountain-flight {
-  position: relative;
-  height: clamp(150px, 28svh, 300px);
-  background: #030711;
-}
-.flight-frame {
-  position: relative;
-  display: grid;
-  height: 100%;
-  overflow: hidden;
-  isolation: isolate;
-  background: #030711;
-}
-.flight-image {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, #030711c4, #040d1810 48%, #03071173),
-    url("assets/summit.webp") 72% 47% / cover;
-}
-.mountain-flight[data-flight="descent"] .flight-image {
-  background:
-    linear-gradient(0deg, #030711b3, #040d1810 48%, #03071170),
-    url("assets/summit-outlook.webp") 57% 48% / cover;
-}
-.flight-terrain {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .has-terrain-flight .mountain-flight {
-    height: 172svh;
-  }
-  .has-terrain-flight .flight-frame {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-  .flight-frame.has-terrain .flight-image {
-    visibility: hidden;
-  }
-  .flight-frame.has-terrain .flight-terrain {
-    display: block;
-  }
-}
 .service-deck {
   padding-block: clamp(24px, 5vw, 64px);
   background:
@@ -2310,35 +2262,12 @@ body:has(.contact form :focus) .scroll-curtain {
 .hero-art img {
   width: min(75%, 320px);
 }
-.flight-caption {
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .flight-frame.has-terrain .flight-caption {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 min(23svh, 200px);
-    opacity: var(--flight-arrival, 0);
-    transform: translateY(calc(30px - 30px * var(--flight-arrival, 0)));
-    pointer-events: none;
-  }
-}
-.flight-caption span,
 .deck-title h2,
 #coming-soon-title {
   font-size: clamp(2.1rem, 6vw, 5.7rem);
   font-weight: 720;
   line-height: 0.99;
   letter-spacing: -0.065em;
-}
-.flight-caption span {
-  display: block;
-  max-width: 17ch;
-  color: #f0f7ff;
-  text-shadow:
-    0 6px 30px #020812,
-    0 3px 13px #020812;
 }
 .deck-title h2 {
   margin-bottom: 22px;
@@ -2411,41 +2340,6 @@ body:has(.contact form :focus) .scroll-curtain {
 }
 .header nav a {
   font-weight: 650;
-}
-.flight-meter {
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .flight-frame.has-terrain .flight-meter {
-    position: absolute;
-    display: block;
-    z-index: 2;
-    width: min(110px, 24vw);
-    height: 2px;
-    left: 50%;
-    bottom: clamp(26px, 8svh, 82px);
-    transform: translateX(-50%);
-    background: #98c9ef3a;
-  }
-  .flight-meter::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform-origin: left;
-    transform: scaleX(var(--flight-progress, 0));
-    background: #a4dcff;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-flight="ascent"] .flight-frame.has-terrain::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 50% 0 0;
-    background: linear-gradient(to top, #9cc2e284, transparent);
-    opacity: var(--flight-mist, 0);
-    pointer-events: none;
-  }
 }
 .service-deck {
   border-radius: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 0 0;
@@ -2589,5 +2483,95 @@ body:has(.contact form :focus) .scroll-curtain {
   }
   .nfc-stage .tap-controls .button {
     font-size: 0.73rem;
+  }
+}
+
+.section-aperture {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  height: clamp(146px, 28svh, 290px);
+  background: radial-gradient(ellipse at center, #101f35, #060e1d 73%);
+}
+.aperture-window {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(86vw, 730px);
+  min-height: clamp(76px, 16svh, 142px);
+  padding: 9px 20px;
+  border: 1px solid #9cc9ea;
+  border-radius: 100vmax;
+  background:
+    radial-gradient(ellipse at 67% 0%, #83badf75, transparent 67%),
+    linear-gradient(106deg, #12243c, #284e70 50%, #0b192e);
+  box-shadow:
+    0 10px 40px #020817,
+    inset 0 1px #e0f5ff6e;
+  overflow: hidden;
+}
+.aperture-window::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -90% -9% -49%;
+  border: 1px solid #c3e9ff60;
+  border-radius: 50%;
+  transform: rotate(-11deg);
+  box-shadow: 0 16px 36px #479be035;
+}
+.aperture-window img {
+  width: clamp(43px, 9vw, 72px);
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 18px #c4e7ff88);
+}
+[data-aperture="silver"] .aperture-window {
+  background:
+    radial-gradient(ellipse at 68% 0%, #f3f8ffb0, transparent 61%),
+    linear-gradient(110deg, #83a7c3, #cee3f2 54%, #8aafcd);
+}
+[data-aperture="silver"] .aperture-window img {
+  filter: brightness(0.25);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-aperture {
+      view-timeline-name: --qimah-aperture;
+    }
+    .aperture-window {
+      animation: aperture-open auto linear both;
+      animation-timeline: --qimah-aperture;
+      animation-range: cover 12% cover 87%;
+    }
+  }
+}
+@keyframes aperture-open {
+  0%,
+  9% {
+    opacity: 0.15;
+    clip-path: inset(49% 48% round 80px);
+  }
+  24% {
+    opacity: 1;
+    clip-path: inset(48% 5% round 80px);
+  }
+  57%,
+  80% {
+    opacity: 1;
+    clip-path: inset(0 round 80px);
+  }
+  100% {
+    opacity: 0.35;
+    clip-path: inset(0 round 80px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-aperture {
+    height: 110px;
   }
 }

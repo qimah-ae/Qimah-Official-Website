@@ -2030,28 +2030,42 @@ body:has(.contact form :focus) .scroll-curtain {
     z-index: 20;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse at center, #132a47, #070f1e 61%);
+    background:
+      radial-gradient(
+        ellipse at 50% 20%,
+        #1b5999 0%,
+        #123761 28%,
+        transparent 62%
+      ),
+      linear-gradient(155deg, #0c1f3f, #030711 72%);
     animation: intro-veil 1850ms cubic-bezier(0.28, 0.58, 0.26, 1) both;
   }
   .intro-lockup {
     display: grid;
     justify-items: center;
-    gap: 17px;
-    max-width: min(90vw, 440px);
+    gap: clamp(14px, 3svh, 26px);
+    width: min(92vw, 820px);
     padding: 12px;
     text-align: center;
   }
   #intro-line {
-    min-height: 2.8em;
-    color: #c6e3fa;
-    font-size: clamp(0.9rem, 2.2vw, 1.15rem);
-    letter-spacing: 0.045em;
+    min-height: 2.2em;
+    color: #f2f8ff;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(1.7rem, 5vw, 4.25rem);
+    font-weight: 850;
+    line-height: 1.03;
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+    text-shadow:
+      0 5px 28px #00172a,
+      0 0 36px #2d89d94f;
     animation: intro-caption 1510ms ease-out 80ms both;
   }
   .site-intro img {
     width: clamp(76px, 10vw, 112px);
     height: auto;
-    filter: drop-shadow(0 0 24px #5bacfb74);
+    filter: drop-shadow(0 0 26px #6cbcffaa);
     animation: intro-mark 1580ms ease-out both;
   }
   body:has(:focus-visible) .site-intro {
@@ -2128,7 +2142,7 @@ body:has(.contact form :focus) .scroll-curtain {
   }
   36%,
   62% {
-    opacity: 0.68;
+    opacity: 0.93;
   }
   100% {
     opacity: 0;
@@ -2194,6 +2208,17 @@ body:has(.contact form :focus) .scroll-curtain {
     url("assets/summit-outlook.webp") center 51% / cover,
     #08162a;
 }
+.summit-handoff[data-view="ridge"] .handoff-view {
+  background-position:
+    center,
+    80% 73%;
+}
+.summit-handoff[data-view="horizon"] .handoff-view {
+  background:
+    linear-gradient(180deg, #040b1840, #08192a18 52%, #060e1dba),
+    url("assets/summit-outlook.webp") 28% 38% / cover,
+    #08162a;
+}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .summit-handoff {
@@ -2206,6 +2231,12 @@ body:has(.contact form :focus) .scroll-curtain {
     }
     .summit-handoff[data-view="outlook"] .handoff-view {
       animation-name: look-across-valley;
+    }
+    .summit-handoff[data-view="ridge"] .handoff-view {
+      animation-name: trace-the-ridge;
+    }
+    .summit-handoff[data-view="horizon"] .handoff-view {
+      animation-name: lift-to-horizon;
     }
   }
 }
@@ -2239,6 +2270,34 @@ body:has(.contact form :focus) .scroll-curtain {
   100% {
     opacity: 0;
     transform: scale(1.035) translateX(1%);
+  }
+}
+@keyframes trace-the-ridge {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) translateX(6%);
+  }
+  46%,
+  68% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) translateX(-6%);
+  }
+}
+@keyframes lift-to-horizon {
+  0% {
+    opacity: 0;
+    transform: scale(1.17) translateY(-5%);
+  }
+  43%,
+  67% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.17) translateY(5%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

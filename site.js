@@ -9,6 +9,28 @@ function selectButton(group, selected) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+if (document.documentElement.classList.contains("site-entering")) {
+  const lines = [
+    "Elevating You To The Top",
+    "Where Ambition Reaches The Summit",
+    "Every Summit Starts With A First Step",
+    "Great Ideas Deserve Higher Ground",
+    "See Your Business From A Higher Perspective",
+    "Only A Few Make It To The Qimah",
+  ];
+  let index = Math.floor(Math.random() * lines.length);
+  try {
+    const previous = sessionStorage.getItem("qimah-intro-line");
+    if (previous !== null && lines[Number(previous)]) {
+      index = (Number(previous) + 1) % lines.length;
+    }
+    sessionStorage.setItem("qimah-intro-line", String(index));
+  } catch {
+    // The introduction remains available without browser storage.
+  }
+  byId("intro-line").textContent = lines[index];
+}
+
 const scrollCurtain = document.querySelector(".scroll-curtain");
 
 function updateScrollCurtain() {

@@ -25,7 +25,8 @@
     <div class="site-intro" aria-hidden="true">
       <div class="intro-lockup">
         <img src="assets/qimah.svg" alt="" width="112" height="92" />
-        <p id="intro-line"></p>
+        <span class="intro-wordmark">Qimah</span
+        ><span class="intro-glint"></span>
       </div>
     </div>
     <div class="scroll-curtain" aria-hidden="true"></div>
@@ -75,685 +76,676 @@
           </div>
         </div>
       </section>
-      <div class="section-handoff" aria-hidden="true"></div>
+      <div class="mountain-flight" data-flight="ascent" aria-hidden="true">
+        <div class="flight-frame"><div class="flight-image"></div></div>
+      </div>
       <section
-        class="shell service-directory"
+        class="service-deck"
         id="services"
         aria-labelledby="services-title"
       >
-        <h2 id="services-title">Available Services</h2>
-        <div class="service-index">
-          <nav aria-label="Service demos">
-            <a href="#website"
-              ><span class="service-index-label"
-                ><svg
-                  class="service-icon"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="assets/service-icons.svg#web"></use></svg
-                >Websites</span
-              >
-              <span class="arrow down-right" aria-hidden="true"></span></a
-            ><a href="#nfc"
-              ><span class="service-index-label"
-                ><svg
-                  class="service-icon"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="assets/service-icons.svg#nfc"></use></svg
-                >NFC solutions</span
-              >
-              <span class="arrow down-right" aria-hidden="true"></span></a
-            ><a href="#automation"
-              ><span class="service-index-label"
-                ><svg
-                  class="service-icon"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="assets/service-icons.svg#workflow"></use></svg
-                >Lead automation</span
-              >
-              <span class="arrow down-right" aria-hidden="true"></span></a
-            ><a href="#consulting"
-              ><span class="service-index-label"
-                ><svg
-                  class="service-icon"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="assets/service-icons.svg#consulting"></use></svg
-                >Consulting</span
-              >
-              <span class="arrow down-right" aria-hidden="true"></span
-            ></a>
-            <a href="#coming-soon"
-              ><span class="service-index-label"
-                ><svg
-                  class="service-icon"
-                  width="24"
-                  height="24"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <use href="assets/service-icons.svg#spark"></use></svg
-                >Coming Soon</span
-              >
-              <span class="arrow down-right" aria-hidden="true"></span
-            ></a>
-          </nav>
+        <div class="shell deck-title">
+          <h2 id="services-title">Available Services</h2>
         </div>
-      </section>
-      <div
-        class="section-handoff summit-handoff"
-        data-view="ascent"
-        aria-hidden="true"
-      >
-        <div class="handoff-view"></div>
-      </div>
-      <section
-        class="shell section"
-        id="website"
-        aria-labelledby="website-title"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow service-name">
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#web"></use></svg
-              >Website Design &amp; Development
-            </p>
-            <h2 id="website-title">
-              Get Found. Give Customers A Reason To Choose You.
-            </h2>
-            <p>
-              Turn online searches into real enquiries. Qimah builds fast,
-              mobile-friendly websites that show what you do, where you work,
-              and why customers should choose you.
-            </p>
+        <div class="deck-toolbar" id="deck-toolbar" hidden>
+          <div class="shell deck-controls">
+            <button
+              type="button"
+              class="button secondary"
+              data-deck-step="-1"
+              aria-label="Previous service"
+            >
+              <span aria-hidden="true">←</span>
+              <span class="deck-control-label">Previous</span>
+            </button>
+            <div class="deck-location" role="status">
+              <span id="deck-position">01 / 04</span
+              ><strong id="deck-name">Website Design</strong>
+            </div>
+            <button
+              type="button"
+              class="button primary"
+              data-deck-step="1"
+              aria-label="Next service"
+            >
+              <span class="deck-control-label">Next</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
-          <a
-            class="service-link"
-            href="#contact"
-            data-service="Website Design & Development"
-            >Discuss this service
-            <span class="arrow out" aria-hidden="true"></span
-          ></a>
         </div>
-        <div class="benefit-strip">
-          <article>
-            <svg
-              class="service-icon"
-              width="24"
-              height="24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href="assets/service-icons.svg#consulting"></use>
-            </svg>
-            <div>
-              <h3>Show Up In Local Searches</h3>
-              <p>
-                Clear service and location pages help people find you when they
-                need what you offer.
-              </p>
-            </div>
-          </article>
-          <article>
-            <svg
-              class="service-icon"
-              width="24"
-              height="24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href="assets/service-icons.svg#web"></use>
-            </svg>
-            <div>
-              <h3>Make A Strong First Impression</h3>
-              <p>
-                Show your work, answer common questions, and make your business
-                look credible on any screen.
-              </p>
-            </div>
-          </article>
-          <article>
-            <svg
-              class="service-icon"
-              width="24"
-              height="24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <use href="assets/service-icons.svg#workflow"></use>
-            </svg>
-            <div>
-              <h3>Turn Visits Into Enquiries</h3>
-              <p>
-                Put quotes, calls, and WhatsApp within reach so interested
-                visitors know exactly what to do next.
-              </p>
-            </div>
-          </article>
-        </div>
-        <div class="stage">
-          <div class="stage-bar">
-            <span class="concept">Interactive concept by Qimah</span>
-            <div
-              class="segmented device-switch"
-              role="group"
-              aria-label="Preview layout"
-            >
-              <button
-                data-layout="desktop"
-                aria-pressed="true"
-                aria-controls="browser"
-              >
-                <span class="device-icon monitor" aria-hidden="true"></span
-                >Desktop
-              </button>
-              <button
-                data-layout="mobile"
-                aria-pressed="false"
-                aria-controls="browser"
-              >
-                <span class="device-icon handset" aria-hidden="true"></span
-                >Mobile
-              </button>
-            </div>
-          </div>
-          <p class="demo-instruction">
-            Switch layouts, browse the studio’s services, or try a quote
-            request.
-          </p>
-          <div class="browser" id="browser" data-layout="desktop">
-            <div class="browser-bar">
-              <span class="browser-lights" aria-hidden="true"
-                ><i></i><i></i><i></i
-              ></span>
-              <span>duneandgrain.example</span>
-            </div>
-            <div class="studio">
-              <div class="studio-nav">
-                <button data-page="home" class="studio-brand">
-                  Dune &amp; Grain</button
-                ><button data-page="services">Services</button
-                ><button data-page="quote">Request a quote</button>
+        <div class="deck-panels">
+          <section
+            class="shell section"
+            id="website"
+            data-deck-panel="Website Design"
+            aria-labelledby="website-title"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow service-name">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#web"></use></svg
+                  >Website Design &amp; Development
+                </p>
+                <h2 id="website-title">
+                  Get Found. Give Customers A Reason To Choose You.
+                </h2>
+                <p>
+                  Turn online searches into real enquiries. Qimah builds fast,
+                  mobile-friendly websites that show what you do, where you
+                  work, and why customers should choose you.
+                </p>
               </div>
-              <div id="studio-home" class="studio-page studio-home">
-                <div class="studio-copy">
-                  <p class="studio-label">INTERIORS STUDIO · DUBAI</p>
-                  <h3>Spaces Made<br />To Feel Like Home.</h3>
-                  <p>Considered interiors for everyday living.</p>
-                  <button class="studio-button" data-page="services">
-                    Explore services →
+              <a
+                class="service-link"
+                href="#contact"
+                data-service="Website Design & Development"
+                >Discuss this service
+                <span class="arrow out" aria-hidden="true"></span
+              ></a>
+            </div>
+            <div class="benefit-strip">
+              <article>
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#consulting"></use>
+                </svg>
+                <div>
+                  <h3>Show Up In Local Searches</h3>
+                  <p>
+                    Clear service and location pages help people find you when
+                    they need what you offer.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#web"></use>
+                </svg>
+                <div>
+                  <h3>Make A Strong First Impression</h3>
+                  <p>
+                    Show your work, answer common questions, and make your
+                    business look credible on any screen.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <svg
+                  class="service-icon"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <use href="assets/service-icons.svg#workflow"></use>
+                </svg>
+                <div>
+                  <h3>Turn Visits Into Enquiries</h3>
+                  <p>
+                    Put quotes, calls, and WhatsApp within reach so interested
+                    visitors know exactly what to do next.
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div class="stage">
+              <div class="stage-bar">
+                <span class="concept">Interactive concept by Qimah</span>
+                <div
+                  class="segmented device-switch"
+                  role="group"
+                  aria-label="Preview layout"
+                >
+                  <button
+                    data-layout="desktop"
+                    aria-pressed="true"
+                    aria-controls="browser"
+                  >
+                    <span class="device-icon monitor" aria-hidden="true"></span
+                    >Desktop
+                  </button>
+                  <button
+                    data-layout="mobile"
+                    aria-pressed="false"
+                    aria-controls="browser"
+                  >
+                    <span class="device-icon handset" aria-hidden="true"></span
+                    >Mobile
                   </button>
                 </div>
-                <div
-                  class="studio-photo"
-                  role="img"
-                  aria-label="A sunlit contemporary villa living room"
-                ></div>
               </div>
-              <div
-                id="studio-services"
-                class="studio-page studio-content"
-                hidden
-              >
-                <h3>Studio Services</h3>
-                <div class="studio-services">
-                  <article>
-                    <h4>Villa Design</h4>
-                    <p>
-                      Room layouts, material palettes and lighting for a
-                      complete home.
-                    </p>
-                  </article>
-                  <article>
-                    <h4>Apartment Styling</h4>
-                    <p>
-                      Furniture, finishes and accents for a space you already
-                      live in.
-                    </p>
-                  </article>
-                  <article>
-                    <h4>Design Consultation</h4>
-                    <p>
-                      A focused session to plan one room or weigh renovation
-                      options.
-                    </p>
-                  </article>
-                </div>
-                <button class="studio-button" data-page="quote">
-                  Request a quote →
-                </button>
-              </div>
-              <div
-                id="studio-quote"
-                class="studio-page studio-content"
-                hidden
-                inert
-              >
-                <h3>Request A Quote</h3>
-                <dl id="web-sample" class="sample"></dl>
-                <button class="studio-button" id="web-send">
-                  Send sample enquiry →</button
-                ><a class="studio-inline" href="#automation"
-                  >See what happens next ↓</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div
-        class="section-handoff summit-handoff"
-        data-view="outlook"
-        aria-hidden="true"
-      >
-        <div class="handoff-view"></div>
-      </div>
-      <section class="shell section" id="nfc" aria-labelledby="nfc-title">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow service-name">
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#nfc"></use></svg
-              >NFC Solutions
-            </p>
-            <h2 id="nfc-title">Connect In A Single Tap</h2>
-            <p>
-              Make the introduction last. A branded NFC card can open your
-              services, directions, or a contact profile in one tap. Try a
-              design for your business, your leadership team, or Qimah.
-            </p>
-          </div>
-          <a class="service-link" href="#contact" data-service="NFC Solutions"
-            >Discuss this service
-            <span class="arrow out" aria-hidden="true"></span
-          ></a>
-        </div>
-        <div class="stage nfc-stage" data-tap-state="ready">
-          <div class="stage-bar">
-            <span class="concept">Interactive concept by Qimah</span>
-            <span class="nfc-status" id="nfc-status" role="status"
-              >Ready to tap</span
-            >
-          </div>
-          <div class="card-builder">
-            <fieldset>
-              <legend>Card Design</legend>
-              <div class="demo-options">
-                <button
-                  type="button"
-                  data-card-preset="business"
-                  aria-pressed="true"
-                >
-                  Business</button
-                ><button
-                  type="button"
-                  data-card-preset="executive"
-                  aria-pressed="false"
-                >
-                  CEO</button
-                ><button
-                  type="button"
-                  data-card-preset="qimah"
-                  aria-pressed="false"
-                >
-                  Qimah
-                </button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Colour</legend>
-              <div class="demo-options">
-                <button type="button" data-card-tone="blue" aria-pressed="true">
-                  Sapphire</button
-                ><button
-                  type="button"
-                  data-card-tone="black"
-                  aria-pressed="false"
-                >
-                  Onyx</button
-                ><button
-                  type="button"
-                  data-card-tone="gold"
-                  aria-pressed="false"
-                >
-                  Champagne
-                </button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Finish</legend>
-              <div class="demo-options">
-                <button
-                  type="button"
-                  data-card-finish="matte"
-                  aria-pressed="true"
-                >
-                  Matte</button
-                ><button
-                  type="button"
-                  data-card-finish="metal"
-                  aria-pressed="false"
-                >
-                  Brushed Metal
-                </button>
-              </div>
-            </fieldset>
-          </div>
-          <div class="nfc-demo">
-            <div class="tap-area">
-              <div
-                class="nfc-card"
-                data-tone="blue"
-                data-finish="matte"
-                data-preset="business"
-                aria-hidden="true"
-              >
-                <div>
-                  <img
-                    id="card-logo"
-                    src="assets/qimah.svg"
-                    alt=""
-                    width="34"
-                    height="28"
-                    hidden
-                  />
-                  <span id="card-initials">D&amp;G</span>
-                  <span class="signal"><i></i><i></i><i></i></span>
-                </div>
-                <small id="card-subtitle">Business Card</small
-                ><strong id="card-name">Dune &amp; Grain</strong>
-              </div>
-              <div class="tap-controls">
-                <button
-                  class="button primary"
-                  id="tap"
-                  aria-controls="phone-screen"
-                  aria-expanded="false"
-                >
-                  <span id="tap-label">Simulate a tap</span>
-                  <span class="arrow out" aria-hidden="true"></span>
-                </button>
-                <button class="button secondary" id="reset-tap" disabled>
-                  Reset
-                </button>
-              </div>
-            </div>
-            <div class="phone">
-              <span class="camera" aria-hidden="true"></span>
-              <div id="phone-screen" class="phone-screen">
-                <div class="phone-idle" id="phone-idle">
-                  <span class="reader" aria-hidden="true"
-                    ><span class="signal"><i></i><i></i><i></i></span
+              <p class="demo-instruction">
+                Switch layouts, browse the studio’s services, or try a quote
+                request.
+              </p>
+              <div class="browser" id="browser" data-layout="desktop">
+                <div class="browser-bar">
+                  <span class="browser-lights" aria-hidden="true"
+                    ><i></i><i></i><i></i
                   ></span>
-                  <strong>Hold Near Reader</strong>
-                  <p>Simulate bringing the card close to this phone.</p>
+                  <span>duneandgrain.example</span>
                 </div>
-                <div id="phone-profile" inert>
-                  <div class="phone-cover"></div>
-                  <div class="phone-content">
-                    <strong id="profile-name">Dune &amp; Grain</strong>
-                    <p id="profile-subtitle">Interiors studio · Dubai</p>
-                    <div
-                      class="phone-actions"
-                      role="group"
-                      aria-label="Profile actions"
-                    >
-                      <button data-profile="services" aria-pressed="false">
-                        View services</button
-                      ><button data-profile="contact" aria-pressed="false">
-                        Save contact</button
-                      ><button data-profile="directions" aria-pressed="false">
-                        Get directions
+                <div class="studio">
+                  <div class="studio-nav">
+                    <button data-page="home" class="studio-brand">
+                      Dune &amp; Grain</button
+                    ><button data-page="services">Services</button
+                    ><button data-page="quote">Request a quote</button>
+                  </div>
+                  <div id="studio-home" class="studio-page studio-home">
+                    <div class="studio-copy">
+                      <p class="studio-label">INTERIORS STUDIO · DUBAI</p>
+                      <h3>Spaces Made<br />To Feel Like Home.</h3>
+                      <p>Considered interiors for everyday living.</p>
+                      <button class="studio-button" data-page="services">
+                        Explore services →
                       </button>
                     </div>
                     <div
-                      class="phone-result"
-                      id="phone-result"
-                      aria-live="polite"
+                      class="studio-photo"
+                      role="img"
+                      aria-label="A sunlit contemporary villa living room"
                     ></div>
                   </div>
+                  <div
+                    id="studio-services"
+                    class="studio-page studio-content"
+                    hidden
+                  >
+                    <h3>Studio Services</h3>
+                    <div class="studio-services">
+                      <article>
+                        <h4>Villa Design</h4>
+                        <p>
+                          Room layouts, material palettes and lighting for a
+                          complete home.
+                        </p>
+                      </article>
+                      <article>
+                        <h4>Apartment Styling</h4>
+                        <p>
+                          Furniture, finishes and accents for a space you
+                          already live in.
+                        </p>
+                      </article>
+                      <article>
+                        <h4>Design Consultation</h4>
+                        <p>
+                          A focused session to plan one room or weigh renovation
+                          options.
+                        </p>
+                      </article>
+                    </div>
+                    <button class="studio-button" data-page="quote">
+                      Request a quote →
+                    </button>
+                  </div>
+                  <div
+                    id="studio-quote"
+                    class="studio-page studio-content"
+                    hidden
+                    inert
+                  >
+                    <h3>Request A Quote</h3>
+                    <dl id="web-sample" class="sample"></dl>
+                    <button class="studio-button" id="web-send">
+                      Send sample enquiry →</button
+                    ><a class="studio-inline" href="#automation"
+                      >See what happens next ↓</a
+                    >
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-      <div
-        class="section-handoff summit-handoff"
-        data-view="ridge"
-        aria-hidden="true"
-      >
-        <div class="handoff-view"></div>
-      </div>
-      <section
-        class="shell section"
-        id="automation"
-        aria-labelledby="automation-title"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow service-name">
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#workflow"></use></svg
-              >Lead Automation
-            </p>
-            <h2 id="automation-title">From First Message To Follow-Up</h2>
-            <p>
-              A customer asks for a quote, a booking, or an urgent update. See
-              how the message becomes a clear task for someone on your team.
-            </p>
-          </div>
-          <a class="service-link" href="#contact" data-service="Lead Automation"
-            >Discuss this service
-            <span class="arrow out" aria-hidden="true"></span
-          ></a>
-        </div>
-        <div class="stage lead-demo" id="lead-demo">
-          <div class="stage-bar">
-            <span class="concept">Interactive concept by Qimah</span
-            ><span class="simulation">Sample data only</span>
-          </div>
-          <div class="lead-workspace">
-            <div class="lead-composer">
-              <h3>Send A Sample Message</h3>
-              <div
-                class="lead-channels"
-                role="group"
-                aria-label="Sample messages"
-              >
-                <button type="button" data-lead="quote" aria-pressed="true">
-                  Website Quote
-                </button>
-                <button type="button" data-lead="booking" aria-pressed="false">
-                  WhatsApp Booking
-                </button>
-                <button type="button" data-lead="urgent" aria-pressed="false">
-                  Urgent Email
-                </button>
-                <button type="button" data-lead="visit" aria-pressed="false">
-                  Site Visit</button
-                ><button type="button" data-lead="change" aria-pressed="false">
-                  Reschedule</button
-                ><button
-                  type="button"
-                  data-lead="referral"
-                  aria-pressed="false"
-                >
-                  Partner Referral</button
-                ><button type="button" data-lead="support" aria-pressed="false">
-                  Aftercare Request
-                </button>
-              </div>
-              <div class="lead-envelope">
-                <span id="lead-channel">Website form</span>
-                <strong id="lead-sender">Mariam Al Noor</strong>
-                <p id="lead-message">
-                  Could you quote for redesigning our villa living room in
-                  Dubai?
+          </section>
+          <section
+            class="shell section"
+            id="nfc"
+            data-deck-panel="NFC Solutions"
+            aria-labelledby="nfc-title"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow service-name">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#nfc"></use></svg
+                  >NFC Solutions
+                </p>
+                <h2 id="nfc-title">Connect In A Single Tap</h2>
+                <p>
+                  Make the introduction last. A branded NFC card can open your
+                  services, directions, or a contact profile in one tap. Try a
+                  design for your business, your leadership team, or Qimah.
                 </p>
               </div>
-              <button type="button" id="send" class="button primary">
-                Send Sample <span aria-hidden="true">→</span>
-              </button>
+              <a
+                class="service-link"
+                href="#contact"
+                data-service="NFC Solutions"
+                >Discuss this service
+                <span class="arrow out" aria-hidden="true"></span
+              ></a>
             </div>
-            <div class="lead-inbox" aria-labelledby="inbox-title">
-              <div class="lead-inbox-head">
-                <div>
-                  <span class="lead-studio">Dune &amp; Grain</span>
-                  <h3 id="inbox-title">Studio Inbox</h3>
-                </div>
-                <span id="lead-count" class="lead-count">0 Enquiries</span>
+            <div class="stage nfc-stage" data-tap-state="ready">
+              <div class="stage-bar">
+                <span class="concept">Interactive concept by Qimah</span>
+                <span class="nfc-status" id="nfc-status" role="status"
+                  >Ready to tap</span
+                >
               </div>
-              <div class="lead-record" id="lead-record">
-                <div class="lead-record-top">
-                  <span class="lead-avatar" id="lead-avatar" aria-hidden="true"
-                    >—</span
+              <div class="card-builder">
+                <fieldset>
+                  <legend>Card Design</legend>
+                  <div class="demo-options">
+                    <button
+                      type="button"
+                      data-card-preset="business"
+                      aria-pressed="true"
+                    >
+                      Business</button
+                    ><button
+                      type="button"
+                      data-card-preset="executive"
+                      aria-pressed="false"
+                    >
+                      CEO</button
+                    ><button
+                      type="button"
+                      data-card-preset="qimah"
+                      aria-pressed="false"
+                    >
+                      Qimah
+                    </button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Colour</legend>
+                  <div class="demo-options">
+                    <button
+                      type="button"
+                      data-card-tone="blue"
+                      aria-pressed="true"
+                    >
+                      Sapphire</button
+                    ><button
+                      type="button"
+                      data-card-tone="black"
+                      aria-pressed="false"
+                    >
+                      Onyx</button
+                    ><button
+                      type="button"
+                      data-card-tone="gold"
+                      aria-pressed="false"
+                    >
+                      Champagne
+                    </button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Finish</legend>
+                  <div class="demo-options">
+                    <button
+                      type="button"
+                      data-card-finish="matte"
+                      aria-pressed="true"
+                    >
+                      Matte</button
+                    ><button
+                      type="button"
+                      data-card-finish="metal"
+                      aria-pressed="false"
+                    >
+                      Brushed Metal
+                    </button>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="nfc-demo">
+                <div class="tap-area">
+                  <div
+                    class="nfc-card"
+                    data-tone="blue"
+                    data-finish="matte"
+                    data-preset="business"
+                    aria-hidden="true"
                   >
-                  <div>
-                    <strong id="lead-subject">Waiting For A Message</strong>
-                    <p id="lead-detail">
-                      Send a sample to watch it arrive here.
+                    <div>
+                      <img
+                        id="card-logo"
+                        src="assets/qimah.svg"
+                        alt=""
+                        width="34"
+                        height="28"
+                        hidden
+                      />
+                      <span id="card-initials">D&amp;G</span>
+                      <span class="signal"><i></i><i></i><i></i></span>
+                    </div>
+                    <small id="card-subtitle">Business Card</small
+                    ><strong id="card-name">Dune &amp; Grain</strong>
+                  </div>
+                  <div class="tap-controls">
+                    <button
+                      class="button primary"
+                      id="tap"
+                      aria-controls="phone-screen"
+                      aria-expanded="false"
+                    >
+                      <span id="tap-label">Simulate a tap</span>
+                      <span class="arrow out" aria-hidden="true"></span>
+                    </button>
+                    <button class="button secondary" id="reset-tap" disabled>
+                      Reset
+                    </button>
+                  </div>
+                </div>
+                <div class="phone">
+                  <span class="camera" aria-hidden="true"></span>
+                  <div id="phone-screen" class="phone-screen">
+                    <div class="phone-idle" id="phone-idle">
+                      <span class="reader" aria-hidden="true"
+                        ><span class="signal"><i></i><i></i><i></i></span
+                      ></span>
+                      <strong>Hold Near Reader</strong>
+                      <p>Simulate bringing the card close to this phone.</p>
+                    </div>
+                    <div id="phone-profile" inert>
+                      <div class="phone-cover"></div>
+                      <div class="phone-content">
+                        <strong id="profile-name">Dune &amp; Grain</strong>
+                        <p id="profile-subtitle">Interiors studio · Dubai</p>
+                        <div
+                          class="phone-actions"
+                          role="group"
+                          aria-label="Profile actions"
+                        >
+                          <button data-profile="services" aria-pressed="false">
+                            View services</button
+                          ><button data-profile="contact" aria-pressed="false">
+                            Save contact</button
+                          ><button
+                            data-profile="directions"
+                            aria-pressed="false"
+                          >
+                            Get directions
+                          </button>
+                        </div>
+                        <div
+                          class="phone-result"
+                          id="phone-result"
+                          aria-live="polite"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="shell section"
+            id="automation"
+            data-deck-panel="Lead Automation"
+            aria-labelledby="automation-title"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow service-name">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#workflow"></use></svg
+                  >Lead Automation
+                </p>
+                <h2 id="automation-title">From First Message To Follow-Up</h2>
+                <p>
+                  A customer asks for a quote, a booking, or an urgent update.
+                  See how the message becomes a clear task for someone on your
+                  team.
+                </p>
+              </div>
+              <a
+                class="service-link"
+                href="#contact"
+                data-service="Lead Automation"
+                >Discuss this service
+                <span class="arrow out" aria-hidden="true"></span
+              ></a>
+            </div>
+            <div class="stage lead-demo" id="lead-demo">
+              <div class="stage-bar">
+                <span class="concept">Interactive concept by Qimah</span
+                ><span class="simulation">Sample data only</span>
+              </div>
+              <div class="lead-workspace">
+                <div class="lead-composer">
+                  <h3>Send A Sample Message</h3>
+                  <div
+                    class="lead-channels"
+                    role="group"
+                    aria-label="Sample messages"
+                  >
+                    <button type="button" data-lead="quote" aria-pressed="true">
+                      Website Quote
+                    </button>
+                    <button
+                      type="button"
+                      data-lead="booking"
+                      aria-pressed="false"
+                    >
+                      WhatsApp Booking
+                    </button>
+                    <button
+                      type="button"
+                      data-lead="urgent"
+                      aria-pressed="false"
+                    >
+                      Urgent Email
+                    </button>
+                    <button
+                      type="button"
+                      data-lead="visit"
+                      aria-pressed="false"
+                    >
+                      Site Visit</button
+                    ><button
+                      type="button"
+                      data-lead="change"
+                      aria-pressed="false"
+                    >
+                      Reschedule</button
+                    ><button
+                      type="button"
+                      data-lead="referral"
+                      aria-pressed="false"
+                    >
+                      Partner Referral</button
+                    ><button
+                      type="button"
+                      data-lead="support"
+                      aria-pressed="false"
+                    >
+                      Aftercare Request
+                    </button>
+                  </div>
+                  <div class="lead-envelope">
+                    <span id="lead-channel">Website form</span>
+                    <strong id="lead-sender">Mariam Al Noor</strong>
+                    <p id="lead-message">
+                      Could you quote for redesigning our villa living room in
+                      Dubai?
                     </p>
                   </div>
+                  <button type="button" id="send" class="button primary">
+                    Send Sample <span aria-hidden="true">→</span>
+                  </button>
                 </div>
-                <dl class="lead-fields">
-                  <div>
-                    <dt>Assigned To</dt>
-                    <dd id="lead-owner">—</dd>
+                <div class="lead-inbox" aria-labelledby="inbox-title">
+                  <div class="lead-inbox-head">
+                    <div>
+                      <span class="lead-studio">Dune &amp; Grain</span>
+                      <h3 id="inbox-title">Studio Inbox</h3>
+                    </div>
+                    <span id="lead-count" class="lead-count">0 Enquiries</span>
                   </div>
-                  <div>
-                    <dt>Follow-Up Due</dt>
-                    <dd id="lead-due">—</dd>
+                  <div class="lead-record" id="lead-record">
+                    <div class="lead-record-top">
+                      <span
+                        class="lead-avatar"
+                        id="lead-avatar"
+                        aria-hidden="true"
+                        >—</span
+                      >
+                      <div>
+                        <strong id="lead-subject">Waiting For A Message</strong>
+                        <p id="lead-detail">
+                          Send a sample to watch it arrive here.
+                        </p>
+                      </div>
+                    </div>
+                    <dl class="lead-fields">
+                      <div>
+                        <dt>Assigned To</dt>
+                        <dd id="lead-owner">—</dd>
+                      </div>
+                      <div>
+                        <dt>Follow-Up Due</dt>
+                        <dd id="lead-due">—</dd>
+                      </div>
+                    </dl>
+                    <p class="lead-task" id="lead-task" hidden></p>
                   </div>
-                </dl>
-                <p class="lead-task" id="lead-task" hidden></p>
+                  <div class="lead-footer">
+                    <ol class="lead-progress" aria-label="Enquiry progress">
+                      <li>Received</li>
+                      <li>Assigned</li>
+                      <li>Scheduled</li>
+                    </ol>
+                    <button
+                      type="button"
+                      id="replay"
+                      class="button secondary"
+                      disabled
+                    >
+                      Replay
+                    </button>
+                  </div>
+                  <p class="sr-only" id="inbox-status" role="status"></p>
+                </div>
               </div>
-              <div class="lead-footer">
-                <ol class="lead-progress" aria-label="Enquiry progress">
-                  <li>Received</li>
-                  <li>Assigned</li>
-                  <li>Scheduled</li>
-                </ol>
-                <button
-                  type="button"
-                  id="replay"
-                  class="button secondary"
-                  disabled
+            </div>
+          </section>
+          <section
+            class="shell section"
+            id="consulting"
+            data-deck-panel="Business & IT Consulting"
+            aria-labelledby="consulting-title"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow service-name">
+                  <svg
+                    class="service-icon"
+                    width="24"
+                    height="24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="assets/service-icons.svg#consulting"></use></svg
+                  >Business &amp; IT Consulting
+                </p>
+                <h2 id="consulting-title">
+                  Make Your Tools Work Better Together
+                </h2>
+                <p>
+                  Choose a problem to see the current workflow and what Qimah
+                  might recommend after a review.
+                </p>
+              </div>
+              <a
+                class="service-link"
+                href="#contact"
+                data-service="Business & IT Consulting"
+                >Discuss this service
+                <span class="arrow out" aria-hidden="true"></span
+              ></a>
+            </div>
+            <div class="stage">
+              <div class="stage-bar">
+                <span class="concept">Interactive concept by Qimah</span>
+              </div>
+              <div class="consulting-grid">
+                <div
+                  class="choices"
+                  role="group"
+                  aria-label="Business problems"
                 >
-                  Replay
-                </button>
+                  <button type="button" data-scenario="0" aria-pressed="true">
+                    Quotes Go Cold After We Send Them</button
+                  ><button type="button" data-scenario="1" aria-pressed="false">
+                    Bookings Clash Or Customers Don’t Show</button
+                  ><button type="button" data-scenario="2" aria-pressed="false">
+                    Stock Counts Don’t Match The Shelf</button
+                  ><button type="button" data-scenario="3" aria-pressed="false">
+                    Jobs Get Stuck Waiting For Approval</button
+                  ><button type="button" data-scenario="4" aria-pressed="false">
+                    Customers Find Outdated Details Online</button
+                  ><button type="button" data-scenario="5" aria-pressed="false">
+                    We Can’t Tell Which Marketing Brings Sales
+                  </button>
+                </div>
+                <div class="demo-panel" id="scenario-output" aria-live="polite">
+                  <div>
+                    <h3>Current Workflow</h3>
+                    <p id="current-workflow"></p>
+                  </div>
+                  <div>
+                    <h3>What Qimah Might Recommend</h3>
+                    <p id="recommended-workflow"></p>
+                  </div>
+                </div>
               </div>
-              <p class="sr-only" id="inbox-status" role="status"></p>
             </div>
-          </div>
+          </section>
+        </div>
+        <div class="shell deck-exit">
+          <a class="button secondary" href="#coming-soon"
+            >Explore What’s Coming Soon <span aria-hidden="true">↓</span></a
+          >
         </div>
       </section>
-      <div
-        class="section-handoff summit-handoff"
-        data-view="horizon"
-        aria-hidden="true"
-      >
-        <div class="handoff-view"></div>
+      <div class="mountain-flight" data-flight="descent" aria-hidden="true">
+        <div class="flight-frame"><div class="flight-image"></div></div>
       </div>
-      <section
-        class="shell section"
-        id="consulting"
-        aria-labelledby="consulting-title"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow service-name">
-              <svg
-                class="service-icon"
-                width="24"
-                height="24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="assets/service-icons.svg#consulting"></use></svg
-              >Business &amp; IT Consulting
-            </p>
-            <h2 id="consulting-title">Make Your Tools Work Better Together</h2>
-            <p>
-              Choose a problem to see the current workflow and what Qimah might
-              recommend after a review.
-            </p>
-          </div>
-          <a
-            class="service-link"
-            href="#contact"
-            data-service="Business & IT Consulting"
-            >Discuss this service
-            <span class="arrow out" aria-hidden="true"></span
-          ></a>
-        </div>
-        <div class="stage">
-          <div class="stage-bar">
-            <span class="concept">Interactive concept by Qimah</span>
-          </div>
-          <div class="consulting-grid">
-            <div class="choices" role="group" aria-label="Business problems">
-              <button type="button" data-scenario="0" aria-pressed="true">
-                Quotes Go Cold After We Send Them</button
-              ><button type="button" data-scenario="1" aria-pressed="false">
-                Bookings Clash Or Customers Don’t Show</button
-              ><button type="button" data-scenario="2" aria-pressed="false">
-                Stock Counts Don’t Match The Shelf</button
-              ><button type="button" data-scenario="3" aria-pressed="false">
-                Jobs Get Stuck Waiting For Approval</button
-              ><button type="button" data-scenario="4" aria-pressed="false">
-                Customers Find Outdated Details Online</button
-              ><button type="button" data-scenario="5" aria-pressed="false">
-                We Can’t Tell Which Marketing Brings Sales
-              </button>
-            </div>
-            <div class="demo-panel" id="scenario-output" aria-live="polite">
-              <div>
-                <h3>Current Workflow</h3>
-                <p id="current-workflow"></p>
-              </div>
-              <div>
-                <h3>What Qimah Might Recommend</h3>
-                <p id="recommended-workflow"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="section-handoff" aria-hidden="true"></div>
       <section
         class="shell section coming-soon"
         id="coming-soon"
@@ -1055,8 +1047,8 @@
         <p class="eyebrow">The Process</p>
         <h2 id="process-title">How We Work</h2>
         <p class="process-intro">
-          From the first conversation to launch, see what we build together and
-          where you get to make the decisions.
+          Three milestones, from the first conversation to go-live. At each one,
+          you’ll see the work and know what needs your approval.
         </p>
         <div class="process">
           <div class="process-steps" role="tablist" aria-label="Project phases">
@@ -1220,7 +1212,10 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="shell contact-grid">
           <div>
-            <p class="eyebrow">Contact Qimah</p>
+            <div class="contact-mark">
+              <img src="assets/qimah.svg" alt="" width="76" height="62" />
+              <p class="eyebrow">Contact Qimah</p>
+            </div>
             <h2 id="contact-title">Discuss Your Project</h2>
             <p>
               Tell us what you want to improve and where you’d like to start.

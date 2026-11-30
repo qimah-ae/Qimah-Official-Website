@@ -9,28 +9,6 @@ function selectButton(group, selected) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-if (document.documentElement.classList.contains("site-entering")) {
-  const lines = [
-    "Elevating You To The Top",
-    "Few Make It To The Summit. Keep Climbing.",
-    "See Your Business From A Higher Perspective",
-    "Every Summit Starts With A First Step",
-    "Great Ideas Deserve Higher Ground",
-    "The View Changes When You Aim Higher",
-  ];
-  let index = Math.floor(Math.random() * lines.length);
-  try {
-    const previous = sessionStorage.getItem("qimah-intro-line");
-    if (previous !== null && lines[Number(previous)]) {
-      index = (Number(previous) + 1) % lines.length;
-    }
-    sessionStorage.setItem("qimah-intro-line", String(index));
-  } catch {
-    // The introduction still works when browser storage is unavailable.
-  }
-  byId("intro-line").textContent = lines[index];
-}
-
 const scrollCurtain = document.querySelector(".scroll-curtain");
 
 function updateScrollCurtain() {
@@ -49,7 +27,7 @@ if ("ResizeObserver" in window)
 updateScrollCurtain();
 
 const revealTargets = all(
-  ".service-directory, .section-head, .section > .stage, .upcoming-showcase, .process, .contact-grid",
+  ".deck-title, .section-head, .section > .stage, .upcoming-showcase, .process, .contact-grid",
 );
 
 if ("IntersectionObserver" in window && Element.prototype.animate) {
@@ -147,16 +125,73 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
   });
 }
 
+const servicePanels = [...all("[data-deck-panel]")];
+const deckButtons = all("[data-deck-step]");
+const deckToolbar = byId("deck-toolbar");
+let serviceIndex = 0;
+
+function showServicePanel(id) {
+  const index = servicePanels.findIndex((panel) => panel.id === id);
+  if (index === -1) return false;
+  serviceIndex = index;
+  servicePanels.forEach((panel, position) => {
+    panel.hidden = position !== index;
+  });
+  byId("deck-position").textContent =
+    `${String(index + 1).padStart(2, "0")} / ${String(servicePanels.length).padStart(2, "0")}`;
+  byId("deck-name").textContent = servicePanels[index].dataset.deckPanel;
+  for (const button of deckButtons) {
+    const next = index + Number(button.dataset.deckStep);
+    button.disabled = next < 0 || next >= servicePanels.length;
+  }
+  return true;
+}
+
+function syncServiceHash() {
+  const id = location.hash.slice(1);
+  if (!showServicePanel(id) && (id === "services" || !id)) {
+    showServicePanel(servicePanels[0].id);
+  }
+}
+
+showServicePanel(servicePanels[0].id);
+syncServiceHash();
+deckToolbar.hidden = false;
+
+window.addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  const wasHidden = byId(id)?.hidden;
+  syncServiceHash();
+  if (wasHidden && servicePanels.some((panel) => panel.id === id)) {
+    byId(id).scrollIntoView({ block: "start" });
+  }
+});
+
+for (const button of deckButtons) {
+  button.addEventListener("click", () => {
+    const offset = Number(button.dataset.deckStep);
+    const panel = servicePanels[serviceIndex + offset];
+    if (!panel) return;
+    navigateTo(panel, button, offset);
+  });
+}
+
 let cancelArrival = () => {};
 
-function navigateTo(section, focusTarget) {
+function navigateTo(section, focusTarget, deckOffset) {
+  const oldPanel = servicePanels[serviceIndex];
+  const switched = showServicePanel(section.id) && oldPanel !== section;
   const heading = byId(section.getAttribute("aria-labelledby")) || section;
-  const destination = section.id === "top" ? section : heading;
+  const destination = switched
+    ? byId("services-title")
+    : section.id === "top"
+      ? section
+      : heading;
   const hash = `#${section.id}`;
   const direction = destination.getBoundingClientRect().top < 0 ? -1 : 1;
   cancelArrival();
   if (location.hash !== hash) history.pushState(null, "", hash);
-  const focus = focusTarget || heading;
+  const focus = focusTarget?.disabled ? heading : focusTarget || heading;
   if (!focus.matches("input, select, button, a, summary")) focus.tabIndex = -1;
   focus.focus({ preventScroll: true });
 
@@ -187,6 +222,15 @@ function navigateTo(section, focusTarget) {
       once: true,
       signal: controller.signal,
     });
+  }
+  if (switched && !reducedMotion.matches) {
+    section.animate?.(
+      [
+        { opacity: 0.38, transform: `translateX(${(deckOffset || 1) * 14}px)` },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 380, easing: "cubic-bezier(.2,.7,.25,1)" },
+    );
   }
   destination.scrollIntoView({
     behavior: reducedMotion.matches ? "instant" : "smooth",

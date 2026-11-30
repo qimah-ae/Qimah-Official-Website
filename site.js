@@ -71,15 +71,25 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
     { passive: true },
   );
 
+  const horizontalEntrances = { nfc: -1, consulting: 1, process: -1 };
+
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const { target, isIntersecting } of entries) {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
         if (!initialized.has(target)) {
           initialized.add(target);
           continue;
         }
+        if (!isIntersecting) {
+          if (
+            boundingClientRect.bottom <= 0 ||
+            boundingClientRect.top >= innerHeight
+          ) {
+            reveals.get(target)?.cancel();
+          }
+          continue;
+        }
         if (
-          !isIntersecting ||
           reveals.has(target) ||
           reducedMotion.matches ||
           performance.now() - lastScroll > 220 ||
@@ -87,16 +97,24 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
         )
           continue;
 
+        const section = target.closest("section");
+        const side = horizontalEntrances[section?.id];
+        const horizontalDistance = innerWidth <= 760 ? 15 : 34;
+        const axis = side ? "X" : "Y";
+        const distance = side
+          ? side * scrollDirection * horizontalDistance
+          : scrollDirection * 34;
+
         const animation = target.animate(
           [
             {
               opacity: 0.28,
-              transform: `translateY(${scrollDirection * 34}px) scale(.978)`,
+              transform: `translate${axis}(${distance}px) scale(.982)`,
             },
             {
               offset: 0.78,
               opacity: 1,
-              transform: `translateY(${scrollDirection * -2}px)`,
+              transform: `translate${axis}(${distance * -0.055}px)`,
             },
             { opacity: 1, transform: "none" },
           ],

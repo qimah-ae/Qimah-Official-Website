@@ -2159,3 +2159,90 @@ body:has(.contact form :focus) .scroll-curtain {
     background: none;
   }
 }
+
+.summit-handoff {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(165px, 31svh, 340px);
+  background: #030710;
+}
+.summit-handoff::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--base),
+    #060e1d00 38%,
+    #060e1d00 64%,
+    var(--base)
+  );
+  pointer-events: none;
+}
+.handoff-view {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #0307119c, #06172d15 58%, #050d1b48),
+    url("assets/summit.webp") 68% 47% / cover;
+  opacity: 0.68;
+}
+.summit-handoff[data-view="outlook"] .handoff-view {
+  background:
+    linear-gradient(0deg, #0307119c, #06172d15 58%, #050d1b48),
+    url("assets/summit-outlook.webp") center 51% / cover,
+    #08162a;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .summit-handoff {
+      view-timeline-name: --summit-handoff;
+    }
+    .summit-handoff .handoff-view {
+      animation: climb-to-crest auto linear both;
+      animation-timeline: --summit-handoff;
+      animation-range: cover 12% cover 90%;
+    }
+    .summit-handoff[data-view="outlook"] .handoff-view {
+      animation-name: look-across-valley;
+    }
+  }
+}
+@keyframes climb-to-crest {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  42% {
+    opacity: 0.92;
+  }
+  68% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26) translateY(4%);
+  }
+}
+@keyframes look-across-valley {
+  0% {
+    opacity: 0;
+    transform: scale(1.2) translateX(-5%);
+  }
+  44% {
+    opacity: 0.9;
+  }
+  71% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.035) translateX(1%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-handoff {
+    height: clamp(120px, 19svh, 190px);
+  }
+}

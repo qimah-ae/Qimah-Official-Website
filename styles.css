@@ -262,10 +262,6 @@ h1 em {
 .service-index span {
   color: var(--accent);
 }
-.section {
-  padding-top: clamp(44px, 6vw, 82px);
-  scroll-margin-top: 20px;
-}
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -902,7 +898,6 @@ button[aria-pressed="true"] {
   margin: 5px 0 0;
 }
 .contact {
-  margin-top: clamp(44px, 6vw, 82px);
   border-block: 1px solid #462f23;
   background: #181720;
   padding: clamp(30px, 6vw, 75px) 0;
@@ -1178,9 +1173,6 @@ html {
   z-index: 5;
   background: #090f1bef;
   backdrop-filter: blur(14px);
-}
-.section {
-  scroll-margin-top: 0;
 }
 .section h2:focus,
 .hero h1:focus,
@@ -2015,15 +2007,15 @@ html {
   position: fixed;
   z-index: 4;
   inset: auto 0 0;
-  height: clamp(70px, 16svh, 160px);
+  height: clamp(125px, 26svh, 250px);
   pointer-events: none;
   opacity: var(--curtain-strength, 0);
   background: linear-gradient(
     to bottom,
     transparent,
-    #060e1d21 36%,
-    #060e1dc9 90%,
-    #060e1d
+    #040a1660 31%,
+    #040a16d9 69%,
+    #040a16 96%
   );
 }
 body:has(:focus-visible) .scroll-curtain,
@@ -2146,5 +2138,24 @@ body:has(.contact form :focus) .scroll-curtain {
 @media (prefers-reduced-motion: reduce) {
   .scroll-curtain {
     display: none;
+  }
+}
+
+.section-handoff {
+  height: clamp(96px, 15svh, 165px);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #030710 37%,
+    #030710 62%,
+    transparent
+  );
+}
+.hero + .section-handoff {
+  height: clamp(58px, 10svh, 100px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-handoff {
+    background: none;
   }
 }

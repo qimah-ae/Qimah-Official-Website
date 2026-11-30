@@ -38,7 +38,7 @@ function updateScrollCurtain() {
     document.documentElement.scrollHeight - innerHeight - scrollY;
   scrollCurtain.style.setProperty(
     "--curtain-strength",
-    String(Math.max(0, Math.min(1, remaining / 180))),
+    String(Math.max(0, Math.min(1, remaining / 240))),
   );
 }
 
@@ -90,13 +90,18 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
         const animation = target.animate(
           [
             {
-              opacity: 0.5,
-              transform: `translateY(${scrollDirection * 21}px) scale(.985)`,
+              opacity: 0.28,
+              transform: `translateY(${scrollDirection * 34}px) scale(.978)`,
+            },
+            {
+              offset: 0.78,
+              opacity: 1,
+              transform: `translateY(${scrollDirection * -2}px)`,
             },
             { opacity: 1, transform: "none" },
           ],
           {
-            duration: 460,
+            duration: 540,
             easing: "cubic-bezier(.2,.74,.24,1)",
             id: "scroll-reveal",
           },
@@ -109,7 +114,7 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
         animation.addEventListener("cancel", cleanup, { once: true });
       }
     },
-    { rootMargin: "-72px 0px -12% 0px" },
+    { rootMargin: "-72px 0px -168px 0px" },
   );
 
   for (const target of revealTargets) {

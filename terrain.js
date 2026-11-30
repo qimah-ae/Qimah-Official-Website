@@ -393,6 +393,8 @@
       "--flight-arrival",
       String(smooth(0.55, 0.83, progress)),
     );
+    frame.style.setProperty("--flight-progress", String(progress));
+    frame.style.setProperty("--flight-mist", String(smooth(0.76, 1, progress)));
     draw(active.dataset.flight, progress);
   }
 

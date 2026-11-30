@@ -85,6 +85,7 @@
           <div class="flight-caption shell">
             <span>Available Services</span>
           </div>
+          <div class="flight-meter"></div>
         </div>
       </div>
       <section
@@ -448,20 +449,33 @@
                     data-preset="business"
                     aria-hidden="true"
                   >
-                    <div>
-                      <img
-                        id="card-logo"
-                        src="assets/qimah.svg"
-                        alt=""
-                        width="34"
-                        height="28"
-                        hidden
-                      />
-                      <span id="card-initials">D&amp;G</span>
-                      <span class="signal"><i></i><i></i><i></i></span>
+                    <div class="card-turn">
+                      <div class="card-face card-front">
+                        <div class="card-top">
+                          <img
+                            id="card-logo"
+                            src="assets/qimah.svg"
+                            alt=""
+                            width="34"
+                            height="28"
+                            hidden
+                          />
+                          <span id="card-initials">D&amp;G</span>
+                          <span class="signal"><i></i><i></i><i></i></span>
+                        </div>
+                        <small id="card-subtitle">Business Card</small
+                        ><strong id="card-name">Dune &amp; Grain</strong>
+                      </div>
+                      <div class="card-face card-back">
+                        <img
+                          src="assets/qimah.svg"
+                          alt=""
+                          width="64"
+                          height="53"
+                        />
+                        <small>Tap To Connect</small>
+                      </div>
                     </div>
-                    <small id="card-subtitle">Business Card</small
-                    ><strong id="card-name">Dune &amp; Grain</strong>
                   </div>
                   <div class="tap-controls">
                     <button
@@ -472,6 +486,14 @@
                     >
                       <span id="tap-label">Simulate a tap</span>
                       <span class="arrow out" aria-hidden="true"></span>
+                    </button>
+                    <button
+                      type="button"
+                      class="button secondary"
+                      id="inspect-card"
+                      aria-pressed="false"
+                    >
+                      Inspect Card
                     </button>
                     <button class="button secondary" id="reset-tap" disabled>
                       Reset
@@ -739,11 +761,11 @@
                 </div>
                 <div class="demo-panel" id="scenario-output" aria-live="polite">
                   <div>
-                    <h3>Current Workflow</h3>
+                    <h3><span>Before</span> Current Workflow</h3>
                     <p id="current-workflow"></p>
                   </div>
                   <div>
-                    <h3>What Qimah Might Recommend</h3>
+                    <h3><span>After</span> What Qimah Might Recommend</h3>
                     <p id="recommended-workflow"></p>
                   </div>
                 </div>
@@ -761,6 +783,7 @@
         <div class="flight-frame">
           <div class="flight-image"></div>
           <div class="flight-caption shell"><span>Coming Soon</span></div>
+          <div class="flight-meter"></div>
         </div>
       </div>
       <section

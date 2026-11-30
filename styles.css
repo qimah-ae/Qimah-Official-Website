@@ -8,11 +8,19 @@
   --accent: #89d8ff;
   --blue: #a9e2ff;
   font:
-    16px/1.55 system-ui,
+    16px/1.55 Manrope,
+    system-ui,
     -apple-system,
     sans-serif;
   background: var(--base);
   color: var(--text);
+}
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
@@ -542,28 +550,60 @@ button[aria-pressed="true"] {
   width: 100%;
 }
 .nfc-card {
-  width: min(89%, 325px);
+  --metal-rim: #9ad4f2;
+  --metal-dark: #081524;
+  --metal-mid: #1a3c60;
+  --metal-light: #6594b8;
+  width: min(94%, 365px);
   aspect-ratio: 1.62;
   position: relative;
   z-index: 2;
-  pointer-events: none;
+  perspective: 850px;
   transform: rotate(-7deg);
-  background:
-    repeating-radial-gradient(
-      ellipse at 110% 85%,
-      transparent 0 18px,
-      #88c8fb32 19px 20px
-    ),
-    linear-gradient(130deg, #16273b, #174b77 62%, #091323);
   color: #e8f5ff;
-  border: 1px solid #80b5e9;
-  border-radius: 13px;
-  box-shadow: 0 14px 35px #0007;
+}
+.card-turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--card-pitch, 0deg))
+    rotateY(calc(var(--card-yaw, 0deg) + var(--card-turn, 0deg)));
+  transition: transform 520ms cubic-bezier(0.22, 0.68, 0.28, 1);
+}
+.card-reversed {
+  --card-turn: 180deg;
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--metal-rim);
+  border-radius: clamp(9px, 1.7vw, 17px);
+  padding: clamp(9px, 2.1vw, 22px);
+  backface-visibility: hidden;
+  background:
+    radial-gradient(
+      ellipse at var(--card-light, 23% 6%),
+      color-mix(in srgb, var(--metal-light), transparent 34%),
+      transparent 72%
+    ),
+    linear-gradient(
+      138deg,
+      var(--metal-mid),
+      var(--metal-dark) 62%,
+      var(--metal-mid)
+    );
+  box-shadow:
+    inset 0 1px 1px #f0faff8c,
+    inset 0 -1px 2px #020812b3,
+    2px 3px 0 var(--metal-dark),
+    3px 4px 0 var(--metal-rim),
+    0 19px 38px #0008;
+}
+.card-front {
   display: flex;
   flex-direction: column;
-  padding: clamp(13px, 3vw, 26px);
 }
-.nfc-card div {
+.card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -571,6 +611,32 @@ button[aria-pressed="true"] {
   font:
     1.4rem Georgia,
     serif;
+}
+.card-back {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.3em;
+  transform: rotateY(180deg);
+}
+.card-back img {
+  width: clamp(32px, 5vw, 64px);
+  height: auto;
+}
+.nfc-card[data-finish="metal"] .card-face {
+  background:
+    repeating-linear-gradient(6deg, #d5e9ff20 0 1px, #03080e2b 1px 3px),
+    radial-gradient(
+      ellipse at var(--card-light, 23% 6%),
+      var(--metal-light),
+      transparent 73%
+    ),
+    linear-gradient(
+      136deg,
+      var(--metal-mid),
+      var(--metal-dark) 71%,
+      var(--metal-mid)
+    );
 }
 .nfc-card small {
   margin-top: 5px;
@@ -1019,7 +1085,7 @@ button[aria-pressed="true"] {
   .nfc-card {
     width: 97%;
   }
-  .nfc-card div {
+  .card-top {
     font-size: 0.87rem;
   }
   .nfc-card small {
@@ -1160,17 +1226,9 @@ html {
 #browser[data-layout="mobile"] .studio-page {
   min-height: 390px;
 }
-.nfc-stage[data-tap-state="reading"] .nfc-card,
-.nfc-stage[data-tap-state="connected"] .nfc-card {
-  border-color: #c7eeff;
-  box-shadow:
-    0 0 0 2px #65b9ff45,
-    0 0 32px #4ab7ff60;
-}
-.nfc-card {
-  transition:
-    box-shadow 170ms ease,
-    border-color 170ms ease;
+.nfc-stage[data-tap-state="reading"] .nfc-card {
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px #83cfff80);
 }
 #phone-idle,
 #phone-profile {
@@ -1382,16 +1440,18 @@ html {
   background: #20466c;
   border-color: #8fc7ee;
 }
-.nfc-card {
-  isolation: isolate;
-}
 .nfc-card[data-tone="black"] {
-  background: linear-gradient(140deg, #303942, #10151a 63%, #263443);
+  --metal-rim: #acbcc9;
+  --metal-dark: #11171f;
+  --metal-mid: #303946;
+  --metal-light: #626a76;
 }
 .nfc-card[data-tone="gold"] {
-  color: #231a10;
-  border-color: #f6dcb0;
-  background: linear-gradient(140deg, #fae8c8, #b5905c 58%, #e7d3ad);
+  --metal-rim: #ffebc7;
+  --metal-dark: #9c774c;
+  --metal-mid: #d1b17e;
+  --metal-light: #f8e1af;
+  color: #281b10;
 }
 .nfc-card[data-tone="gold"] .signal {
   color: #392713;
@@ -1399,19 +1459,11 @@ html {
 .nfc-card[data-tone="gold"] img {
   filter: brightness(0.25);
 }
-.nfc-card[data-finish="metal"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: repeating-linear-gradient(0deg, #fff2 0 1px, #0002 1px 3px);
-}
 .nfc-card[data-preset="executive"] #card-initials {
   border-bottom: 1px solid currentColor;
   letter-spacing: 0.1em;
 }
-.nfc-card[data-preset="qimah"] {
+.nfc-card[data-preset="qimah"] .card-face {
   border-width: 2px;
 }
 .consulting-grid .choices button {
@@ -2335,5 +2387,207 @@ body:has(.contact form :focus) .scroll-curtain {
     padding: 5px 6px;
     font-size: 0.78rem;
     line-height: 1.15;
+  }
+}
+
+/* The summit journey moves from midnight into a cool editorial service index. */
+.hero {
+  background-position:
+    center,
+    center,
+    67% 46%;
+  border-bottom: 1px solid #20354a;
+}
+.hero-inner {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+}
+.hero h1 {
+  font-size: clamp(3.2rem, 7.2vw, 7.1rem);
+  letter-spacing: -0.079em;
+  line-height: 0.94;
+}
+.hero-art img {
+  width: min(91%, 310px);
+}
+.header nav a {
+  font-weight: 650;
+}
+.flight-meter {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight-frame.has-terrain .flight-meter {
+    position: absolute;
+    display: block;
+    z-index: 2;
+    width: min(110px, 24vw);
+    height: 2px;
+    left: 50%;
+    bottom: clamp(26px, 8svh, 82px);
+    transform: translateX(-50%);
+    background: #98c9ef3a;
+  }
+  .flight-meter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    transform: scaleX(var(--flight-progress, 0));
+    background: #a4dcff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-flight="ascent"] .flight-frame.has-terrain::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 50% 0 0;
+    background: linear-gradient(to top, #9cc2e284, transparent);
+    opacity: var(--flight-mist, 0);
+    pointer-events: none;
+  }
+}
+.service-deck {
+  border-radius: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 0 0;
+  background:
+    radial-gradient(ellipse at 83% 3%, #d0e4f3, transparent 49%),
+    linear-gradient(180deg, #eaf2f7, #dae8f3 70%, #cfdfed);
+  border-top: 1px solid #f4f9ff;
+}
+.deck-title h2,
+.deck-panels .section-head h2 {
+  color: #0b233b;
+}
+.deck-panels .section-head p:not(.eyebrow) {
+  color: #2e4b64;
+}
+.deck-panels .service-name {
+  color: #1a517c;
+}
+.deck-panels .section-head .service-link,
+.deck-exit .button {
+  color: #153d60;
+}
+.deck-title .deck-index {
+  border-color: #90abc1;
+}
+.deck-index a {
+  color: #2e4b64;
+  font-weight: 650;
+}
+.deck-index a + a {
+  border-color: #afc3d3;
+}
+.deck-index a:is(:hover, [aria-current="location"]) {
+  color: #0b233b;
+  background: #f5faffd1;
+}
+.deck-index a[aria-current="location"]::after {
+  background: #246b9d;
+}
+.deck-toolbar {
+  background: #102841f5;
+  border-color: #395873;
+}
+.deck-exit .button {
+  background: #f2f8fd;
+  border-color: #83a0b8;
+}
+.benefit-strip article {
+  border-color: #b8cbdc;
+  background: #f1f7fcaa;
+}
+.benefit-strip h3 {
+  color: #12304d;
+}
+.benefit-strip p {
+  color: #365470;
+}
+.nfc-stage {
+  background:
+    radial-gradient(
+      ellipse at 62% 56%,
+      #2b5782a8,
+      #132b4655 34%,
+      transparent 60%
+    ),
+    linear-gradient(150deg, #112239, #050e1b 75%);
+}
+.nfc-demo {
+  padding-block: clamp(18px, 4vw, 40px) 4px;
+}
+.nfc-stage .phone {
+  box-shadow:
+    inset 0 0 0 1px #8aa8c3a8,
+    inset 0 0 0 5px #070d17,
+    0 23px 34px #0009;
+}
+.nfc-stage .tap-controls .button {
+  white-space: normal;
+  padding-inline: 10px;
+}
+#scenario-output h3 span {
+  display: block;
+  color: #9bcced;
+  font-size: 0.73rem;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.45rem;
+}
+.lead-inbox {
+  background: linear-gradient(160deg, #102639, #081625 83%);
+}
+.upcoming-showcase {
+  background:
+    linear-gradient(90deg, #071523 16%, #0a2036ce 60%, #102b469e),
+    url("assets/summit-outlook.webp") center / cover;
+}
+.concept-device {
+  border-color: #abc9e6;
+  box-shadow:
+    inset 0 1px #deedff60,
+    3px 5px #7692ac96,
+    0 18px 34px #0008;
+}
+.process-steps {
+  background: #0a1828ce;
+  border-color: #405d79;
+}
+.process-banner {
+  border-radius: 9px;
+  border-left: 3px solid #89d8ff;
+}
+.contact {
+  background:
+    linear-gradient(90deg, #081321f0, #101827ea 66%, #152637b0),
+    url("assets/summit-outlook.webp") center / cover;
+}
+.contact form {
+  background: #121d2ce8;
+  border-color: #53677e;
+}
+.contact-brief {
+  background: #111d2bdf;
+  border-color: #495e75;
+}
+.service-picker summary,
+.service-options {
+  background-color: #192535;
+  border-color: #6e7b91;
+}
+@media (max-width: 540px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 8.8vw, 3.8rem);
+  }
+  .hero-art img {
+    width: min(52%, 184px);
+  }
+  .nfc-demo {
+    gap: 12px;
+  }
+  .nfc-stage .tap-controls .button {
+    font-size: 0.73rem;
   }
 }

@@ -471,6 +471,37 @@ const idlePhone = byId("phone-idle");
 const tapStatus = byId("nfc-status");
 const resetTap = byId("reset-tap");
 const card = tapStage.querySelector(".nfc-card");
+const inspectCard = byId("inspect-card");
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+function faceCard(back) {
+  card.classList.toggle("card-reversed", back);
+  inspectCard.setAttribute("aria-pressed", String(back));
+}
+
+inspectCard.addEventListener("click", () =>
+  faceCard(!card.classList.contains("card-reversed")),
+);
+card.addEventListener("pointermove", (event) => {
+  if (
+    !finePointer.matches ||
+    reducedMotion.matches ||
+    event.pointerType !== "mouse"
+  )
+    return;
+  const { left, top, width, height } = card.getBoundingClientRect();
+  const x = (event.clientX - left) / width;
+  const y = (event.clientY - top) / height;
+  card.style.setProperty("--card-pitch", `${(0.5 - y) * 13}deg`);
+  card.style.setProperty("--card-yaw", `${(x - 0.5) * 15}deg`);
+  card.style.setProperty("--card-light", `${x * 100}% ${y * 100}%`);
+});
+card.addEventListener("pointerleave", () => {
+  for (const property of ["--card-pitch", "--card-yaw", "--card-light"]) {
+    card.style.removeProperty(property);
+  }
+});
+
 const cardProfiles = {
   business: {
     initials: "D&G",
@@ -518,6 +549,8 @@ reducedMotion.addEventListener("change", () => {
 tap.addEventListener("click", () => {
   if (tapStage.dataset.tapState !== "ready") return;
 
+  faceCard(false);
+  inspectCard.disabled = true;
   tapStage.dataset.tapState = "reading";
   tap.setAttribute("aria-disabled", "true");
   tapStatus.textContent = "Reading the card…";
@@ -527,19 +560,23 @@ tap.addEventListener("click", () => {
     const phone = tapStage.querySelector(".phone").getBoundingClientRect();
     const x = phone.left + phone.width * 0.16 - (from.left + from.width / 2);
     const y = phone.top + phone.height * 0.26 - (from.top + from.height / 2);
+    const resting = "rotate(-7deg)";
+    const contact = `translate(${x}px,${y}px) rotate(5deg) rotateY(-24deg) scale(.75)`;
     cardMotion = card.animate(
       [
-        { transform: "rotate(-7deg)" },
+        { transform: resting, easing: "cubic-bezier(.35,.04,.25,1)" },
+        { transform: contact, offset: 0.48 },
         {
-          transform: `translate(${x}px,${y}px) rotate(5deg) scale(.72)`,
-          offset: 0.5,
+          transform: contact,
+          offset: 0.56,
+          easing: "cubic-bezier(.3,.05,.21,1)",
         },
-        { transform: "rotate(-7deg)" },
+        { transform: resting },
       ],
-      { duration: 640, easing: "cubic-bezier(.32,0,.28,1)" },
+      { duration: 780 },
     );
   }
-  cardTimer = setTimeout(() => revealCard?.(), 320);
+  cardTimer = setTimeout(() => revealCard?.(), 405);
   revealCard = () => {
     clearTimeout(cardTimer);
     revealCard = null;
@@ -548,6 +585,7 @@ tap.addEventListener("click", () => {
     tapStage.dataset.tapState = "connected";
     tap.setAttribute("aria-expanded", "true");
     tapStatus.textContent = "Card read · Profile open";
+    inspectCard.disabled = false;
     resetTap.disabled = false;
     if (document.activeElement === tap) {
       phoneProfile.querySelector("button").focus({ preventScroll: true });
@@ -560,6 +598,8 @@ function resetCard() {
   clearTimeout(cardTimer);
   revealCard = null;
   cardMotion?.cancel();
+  faceCard(false);
+  inspectCard.disabled = false;
   tapStage.dataset.tapState = "ready";
   idlePhone.inert = false;
   phoneProfile.inert = true;

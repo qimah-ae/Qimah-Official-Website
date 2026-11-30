@@ -11,10 +11,11 @@
   const vertex = `
     attribute vec3 point;
     attribute vec3 normal;
+    attribute float skyExposure;
     uniform vec3 eye, forward;
     uniform float aspect;
     varying vec3 position, surfaceNormal;
-    varying float depth;
+    varying float depth, exposure;
 
     void main() {
       vec3 right = normalize(cross(forward, vec3(0., 1., 0.)));
@@ -23,6 +24,7 @@
       depth = dot(delta, forward);
       position = point;
       surfaceNormal = normal;
+      exposure = skyExposure;
       gl_Position = vec4(
         1.66 * dot(delta, right) / aspect,
         1.66 * dot(delta, up),
@@ -38,7 +40,7 @@
     precision mediump float;
     #endif
     varying vec3 position, surfaceNormal;
-    varying float depth;
+    varying float depth, exposure;
 
     float grain(vec2 p) {
       vec3 cell = fract(vec3(p.xyx) * .1031);
@@ -59,19 +61,24 @@
 
     void main() {
       vec3 normal = normalize(surfaceNormal);
-      vec3 sun = normalize(vec3(-.62, .52, -.33));
-      float light = max(0., dot(normal, sun));
+      vec3 sun = normalize(vec3(-.85, .36, -.53));
+      float light = max(0., dot(normal, sun)) * exposure;
       float slope = 1. - normal.y;
       vec2 ground = position.xz;
-      float grainNear = rockNoise(ground * 14. + position.y * 6.);
-      float fracture = rockNoise(ground * 3.7 + vec2(position.y * 2., -.7 * position.y));
-      float broad = rockNoise(ground * .86);
-      float seam = smoothstep(.72, .98, sin(position.y * 10. + broad * 5. + position.x * .45));
-      vec3 base = mix(vec3(.092,.139,.211), vec3(.25,.33,.43),
-        smoothstep(1.8, 10., position.y));
-      base *= .75 + broad * .21 + fracture * .16 + grainNear * .09 - seam * .065 + slope * .065;
-      vec3 rock = base * (.4 + light * .93);
-      rock += vec3(.049,.047,.036) * pow(light, 4.);
+      float broad = rockNoise(ground * .65);
+      float talus = rockNoise(ground * 5.9 + position.y * 2.);
+      float chips = grain(floor((ground + position.y * .36) * 52.));
+      float stoneDetail = 1. - smoothstep(14., 62., depth);
+      float bed = position.y * 4.9 + position.x * .48 - position.z * .22;
+      bed += rockNoise(ground * 1.6) * 1.25 + broad * 5.;
+      float seam = smoothstep(.43, .91, sin(bed));
+      float strata = seam * smoothstep(.25, .72, slope) * stoneDetail;
+      vec3 stone = mix(vec3(.14,.161,.184), vec3(.31,.307,.288),
+        smoothstep(.30, .83, broad + slope * .29));
+      stone *= .76 + talus * .34 - strata * .21 + (chips - .5) * .14 * stoneDetail;
+      vec3 ambient = vec3(.31,.43,.63) * (.73 + exposure * .19 + normal.y * .14);
+      vec3 rock = stone * (ambient + light * vec3(1.01,.84,.67));
+      rock += vec3(.027,.041,.061) * (1. - slope);
       float haze = 1. - exp(-pow(max(depth, 0.) * .022, 1.22));
       vec3 air = mix(vec3(.18,.29,.43), vec3(.27,.40,.52),
         smoothstep(-24., 28., -position.x));
@@ -148,59 +155,116 @@
   // Each profile describes a solid ridge in world coordinates, with erosion
   // detail shared by both flights so the views read as one continuous range.
   const ridges = [
-    [1, -16, 12.6, 8, 10],
-    [-10, -7, 8.4, 9, 12],
-    [13, -11, 10.5, 7, 14],
-    [-20, -20, 11, 13, 20],
-    [24, -22, 13, 10, 23],
-    [-12, -31, 9.4, 8, 10],
-    [10, -34, 9.8, 7, 15],
-    [-20, -48, 12.4, 15, 15],
-    [17, -50, 12, 14, 12],
-    [-15, 13, 6.7, 11, 16],
-    [14, 15, 7.4, 10, 14],
-  ];
+    [1, -16, 12.5, 7, 13, -0.25],
+    [-10, -8, 8.9, 9, 15, 0.48],
+    [13, -11, 10.8, 6.5, 17, -0.65],
+    [-20, -20, 10.6, 11, 22, 0.38],
+    [24, -22, 12.9, 10, 23, -0.24],
+    [-12, -31, 8.7, 7, 14, 0.42],
+    [10, -34, 9.8, 6, 17, -0.31],
+    [-20, -48, 12.4, 12, 17, -0.34],
+    [17, -50, 12, 11, 14, 0.36],
+    [-15, 13, 6.7, 10, 19, 0.66],
+    [14, 15, 7.4, 9, 16, -0.41],
+    [3, -63, 7.2, 12, 9, 0.3],
+    [-33, -54, 13, 9, 18, 0.35],
+    [32, -57, 11.3, 11, 16, -0.33],
+  ].map(([x, z, peak, width, length, angle]) => ({
+    x,
+    z,
+    peak,
+    width,
+    length,
+    cos: Math.cos(angle),
+    sin: Math.sin(angle),
+  }));
 
   function height(x, z) {
-    const warp = (noise(x * 0.16, z * 0.15) - 0.5) * 2.4;
+    const warpX = (noise(x * 0.15 + 17, z * 0.15) - 0.5) * 4.3;
+    const warpZ = (noise(x * 0.18, z * 0.14 + 7) - 0.5) * 3.6;
     let summit = 0;
-    for (const [cx, cz, elevation, width, length] of ridges) {
-      const dx = (x - cx + warp) / width;
-      const dz = (z - cz - warp * 0.55) / length;
-      const distance = Math.hypot(dx, dz);
+    for (const ridge of ridges) {
+      const dx = x - ridge.x + warpX;
+      const dz = z - ridge.z + warpZ;
+      const across = (dx * ridge.cos - dz * ridge.sin) / ridge.width;
+      const along = (dx * ridge.sin + dz * ridge.cos) / ridge.length;
+      const shoulder = across < 0 ? 1.1 : 0.76;
+      const profile =
+        Math.abs(across) * shoulder * 0.68 + Math.abs(along) * 0.54;
+      const roundFoot = Math.hypot(across, along) * 0.65;
       summit = Math.max(
         summit,
-        Math.max(0, 1 - distance * 0.67) ** 1.48 * elevation,
+        Math.max(0, 1 - mix(roundFoot, profile, 0.64)) ** 1.34 * ridge.peak,
       );
     }
-    const rough =
-      (noise(x * 0.56, z * 0.54) - 0.5) * 0.85 +
-      (noise(x * 1.42, z * 1.34) - 0.5) * 0.33 +
-      (noise(x * 3.1, z * 2.9) - 0.5) * 0.14;
-    const gullies = Math.abs(noise(x * 0.25 + z * 0.28, z * 0.42) - 0.52);
-    return (
-      0.38 +
-      summit +
-      rough * (0.55 + summit * 0.18) -
-      gullies * Math.min(summit * 0.27, 2.45)
+    const structure = noise(x * 0.33 + z * 0.21, z * 0.7 - x * 0.16);
+    const cut = smooth(0.49, 0.81, structure) * Math.min(summit * 0.23, 2.3);
+    const fractured =
+      (noise(x * 0.61, z * 0.63) - 0.5) * 0.82 +
+      (noise(x * 1.21 + z * 0.35, z * 1.4) - 0.5) * 0.36 +
+      (noise(x * 2.7, z * 2.9) - 0.5) * 0.19;
+    return 0.38 + summit + fractured * (0.65 + summit * 0.13) - cut;
+  }
+
+  const columns = 211;
+  const rows = 255;
+  const xStart = -47;
+  const zStart = -72;
+  const xStep = 94 / (columns - 1);
+  const zStep = 114 / (rows - 1);
+  const elevation = new Float32Array(columns * rows);
+  const vertices = new Float32Array(columns * rows * 7);
+  const indices = new Uint16Array((columns - 1) * (rows - 1) * 6);
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      elevation[row * columns + col] = height(
+        xStart + col * xStep,
+        zStart + row * zStep,
+      );
+    }
+  }
+
+  function sampleHeight(x, z) {
+    const u = Math.max(0, Math.min(columns - 1.001, (x - xStart) / xStep));
+    const v = Math.max(0, Math.min(rows - 1.001, (z - zStart) / zStep));
+    const col = Math.floor(u);
+    const row = Math.floor(v);
+    const index = row * columns + col;
+    return mix(
+      mix(elevation[index], elevation[index + 1], u - col),
+      mix(elevation[index + columns], elevation[index + columns + 1], u - col),
+      v - row,
     );
   }
 
-  const columns = 177;
-  const rows = 219;
-  const vertices = new Float32Array(columns * rows * 6);
-  const indices = new Uint16Array((columns - 1) * (rows - 1) * 6);
+  // Trace the low sun across the height field once, then reuse the resulting
+  // shadow on both flights. Interpolating the horizon angle softens its edge.
+  const shadowDistances = [1.4, 2.7, 4.9, 8.1, 13.4, 21, 31];
+  function sunlight(x, y, z) {
+    let horizon = 0;
+    for (const distance of shadowDistances) {
+      const rise = sampleHeight(x - 0.85 * distance, z - 0.53 * distance) - y;
+      horizon = Math.max(horizon, rise / distance);
+    }
+    return 1 - smooth(0.31, 0.43, horizon);
+  }
+
   let cursor = 0;
   for (let row = 0; row < rows; row++) {
-    const z = mix(-72, 42, row / (rows - 1));
+    const z = zStart + row * zStep;
     for (let col = 0; col < columns; col++) {
-      const x = mix(-47, 47, col / (columns - 1));
-      const y = height(x, z);
-      const dx = (height(x - 0.2, z) - height(x + 0.2, z)) / 0.4;
-      const dz = (height(x, z - 0.2) - height(x, z + 0.2)) / 0.4;
+      const x = xStart + col * xStep;
+      const y = elevation[row * columns + col];
+      const dx =
+        (sampleHeight(x - xStep, z) - sampleHeight(x + xStep, z)) / (2 * xStep);
+      const dz =
+        (sampleHeight(x, z - zStep) - sampleHeight(x, z + zStep)) / (2 * zStep);
       const length = Math.hypot(dx, 1, dz);
-      vertices.set([x, y, z, dx / length, 1 / length, dz / length], cursor);
-      cursor += 6;
+      vertices.set(
+        [x, y, z, dx / length, 1 / length, dz / length, sunlight(x, y, z)],
+        cursor,
+      );
+      cursor += 7;
     }
   }
   cursor = 0;
@@ -231,6 +295,7 @@
   const skyPitch = gl.getUniformLocation(sky, "pitch");
   const point = gl.getAttribLocation(terrain, "point");
   const normal = gl.getAttribLocation(terrain, "normal");
+  const skyExposure = gl.getAttribLocation(terrain, "skyExposure");
   const eye = gl.getUniformLocation(terrain, "eye");
   const forward = gl.getUniformLocation(terrain, "forward");
   const aspect = gl.getUniformLocation(terrain, "aspect");
@@ -248,7 +313,7 @@
       y = mix(14.8, 4.5, smooth(0, 1, t));
       look = [mix(-2.5, 0, t), mix(7.7, 4.9, t), z - 13];
     }
-    y = Math.max(y, height(x, z) + 1.35);
+    y = Math.max(y, sampleHeight(x, z) + 1.35);
     const direction = [look[0] - x, look[1] - y, look[2] - z];
     const length = Math.hypot(...direction);
     return {
@@ -276,8 +341,10 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, terrainBuffer);
     gl.enableVertexAttribArray(point);
     gl.enableVertexAttribArray(normal);
-    gl.vertexAttribPointer(point, 3, gl.FLOAT, false, 24, 0);
-    gl.vertexAttribPointer(normal, 3, gl.FLOAT, false, 24, 12);
+    gl.enableVertexAttribArray(skyExposure);
+    gl.vertexAttribPointer(point, 3, gl.FLOAT, false, 28, 0);
+    gl.vertexAttribPointer(normal, 3, gl.FLOAT, false, 28, 12);
+    gl.vertexAttribPointer(skyExposure, 1, gl.FLOAT, false, 28, 24);
     gl.uniform3fv(eye, position);
     gl.uniform3fv(forward, direction);
     gl.uniform1f(aspect, canvas.clientWidth / canvas.clientHeight);
@@ -285,6 +352,7 @@
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     gl.disableVertexAttribArray(point);
     gl.disableVertexAttribArray(normal);
+    gl.disableVertexAttribArray(skyExposure);
   }
 
   let frameId;

@@ -149,6 +149,7 @@ if ("IntersectionObserver" in window && Element.prototype.animate) {
 
 const servicePanels = [...all("[data-deck-panel]")];
 const deckButtons = all("[data-deck-step]");
+const deckIndexLinks = all(".deck-index a");
 const deckToolbar = byId("deck-toolbar");
 let serviceIndex = 0;
 
@@ -159,6 +160,10 @@ function showServicePanel(id) {
   servicePanels.forEach((panel, position) => {
     panel.hidden = position !== index;
   });
+  for (const link of deckIndexLinks) {
+    if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
   byId("deck-position").textContent =
     `${String(index + 1).padStart(2, "0")} / ${String(servicePanels.length).padStart(2, "0")}`;
   byId("deck-name").textContent = servicePanels[index].dataset.deckPanel;

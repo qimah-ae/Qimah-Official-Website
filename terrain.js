@@ -387,7 +387,11 @@
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     canvas.style.opacity = String(
-      smooth(0.04, 0.16, progress) * (1 - smooth(0.83, 1, progress)),
+      smooth(0.04, 0.16, progress) * (1 - smooth(0.89, 1, progress)),
+    );
+    frame.style.setProperty(
+      "--flight-arrival",
+      String(smooth(0.55, 0.83, progress)),
     );
     draw(active.dataset.flight, progress);
   }

@@ -2231,3 +2231,109 @@ body:has(.contact form :focus) .scroll-curtain {
     padding-inline: 7px;
   }
 }
+
+.hero h1 {
+  font-size: clamp(3rem, 6.1vw, 6.3rem);
+  font-weight: 730;
+  line-height: 0.98;
+  letter-spacing: -0.069em;
+}
+.hero h1 > span {
+  display: block;
+}
+.hero h1 > span + span {
+  margin-top: 0.075em;
+}
+.hero .intro {
+  max-width: 450px;
+}
+.hero-copy::after {
+  content: "";
+  display: block;
+  margin-top: clamp(20px, 4vh, 38px);
+  width: min(100%, 449px);
+  height: 1px;
+  background: linear-gradient(90deg, #77b8ed66, #77b8ed00);
+}
+.hero-art img {
+  width: min(75%, 320px);
+}
+.flight-caption {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight-frame.has-terrain .flight-caption {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 min(23svh, 200px);
+    opacity: var(--flight-arrival, 0);
+    transform: translateY(calc(30px - 30px * var(--flight-arrival, 0)));
+    pointer-events: none;
+  }
+}
+.flight-caption span,
+.deck-title h2,
+#coming-soon-title {
+  font-size: clamp(2.1rem, 6vw, 5.7rem);
+  font-weight: 720;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+.flight-caption span {
+  display: block;
+  max-width: 17ch;
+  color: #f0f7ff;
+  text-shadow:
+    0 6px 30px #020812,
+    0 3px 13px #020812;
+}
+.deck-title h2 {
+  margin-bottom: 22px;
+}
+.deck-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid #33516d;
+}
+.deck-index a {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 50px;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.deck-index a + a {
+  border-inline-start: 1px solid #263d54;
+}
+.deck-index a:is(:hover, [aria-current="location"]) {
+  color: #e8f4ff;
+  background: #132943;
+}
+.deck-index a[aria-current="location"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #87d1ff;
+}
+@media (max-width: 540px) {
+  .hero h1 {
+    font-size: clamp(2.36rem, 8vw, 3.2rem);
+  }
+  .hero-art {
+    min-height: 225px;
+  }
+  .hero-art img {
+    width: 176px;
+  }
+  .deck-index a {
+    min-height: 44px;
+    padding: 5px 6px;
+    font-size: 0.78rem;
+    line-height: 1.15;
+  }
+}

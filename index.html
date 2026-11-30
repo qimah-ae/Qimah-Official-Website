@@ -533,10 +533,10 @@
                 <use href="assets/service-icons.svg#workflow"></use></svg
               >Lead Automation
             </p>
-            <h2 id="automation-title">Give Every Enquiry A Next Step</h2>
+            <h2 id="automation-title">From First Message To Follow-Up</h2>
             <p>
-              Send the studio’s sample quote request and follow it from inbox to
-              assignment to follow-up.
+              A customer asks for a quote, a booking, or an urgent update. See
+              how the message becomes a clear task for someone on your team.
             </p>
           </div>
           <a class="service-link" href="#contact" data-service="Lead Automation"
@@ -544,18 +544,18 @@
             <span class="arrow out" aria-hidden="true"></span
           ></a>
         </div>
-        <div class="stage">
+        <div class="stage lead-demo" id="lead-demo">
           <div class="stage-bar">
             <span class="concept">Interactive concept by Qimah</span
-            ><span class="simulation">Simulation only</span>
+            ><span class="simulation">Sample data only</span>
           </div>
-          <div class="automation-grid">
-            <div class="demo-panel lead-source">
-              <h3>Choose An Incoming Enquiry</h3>
+          <div class="lead-workspace">
+            <div class="lead-composer">
+              <h3>Send A Sample Message</h3>
               <div
-                class="demo-options"
+                class="lead-channels"
                 role="group"
-                aria-label="Sample enquiries"
+                aria-label="Sample messages"
               >
                 <button type="button" data-lead="quote" aria-pressed="true">
                   Website Quote
@@ -564,38 +564,69 @@
                   WhatsApp Booking
                 </button>
                 <button type="button" data-lead="urgent" aria-pressed="false">
-                  Urgent Follow-Up
+                  Urgent Email
                 </button>
               </div>
-              <dl class="sample" id="automation-sample"></dl>
-              <button id="send" class="button primary">Start Simulation</button>
+              <div class="lead-envelope">
+                <span id="lead-channel">Website form</span>
+                <strong id="lead-sender">Mariam Al Noor</strong>
+                <p id="lead-message">
+                  Could you quote for redesigning our villa living room in
+                  Dubai?
+                </p>
+              </div>
+              <button type="button" id="send" class="button primary">
+                Send Sample <span aria-hidden="true">→</span>
+              </button>
             </div>
-            <div class="demo-panel" aria-labelledby="inbox-title">
-              <h3 id="inbox-title">Dune &amp; Grain Inbox</h3>
-              <p id="inbox-status" role="status">
-                Start a sample to see how the right person gets the next task.
-              </p>
-              <ol class="inbox" id="inbox">
-                <li>
-                  <strong>Capture</strong
-                  ><span>Log the message and where it came from.</span>
-                </li>
-                <li>
-                  <strong>Assign</strong
-                  ><span>Choose who owns the reply and why.</span>
-                </li>
-                <li>
-                  <strong>Follow Up</strong
-                  ><span>Put a due time on the next action.</span>
-                </li>
-              </ol>
-              <div class="actions lead-controls">
-                <button id="advance-lead" class="button primary" disabled>
-                  Next Step</button
-                ><button id="replay" class="button secondary" disabled>
+            <div class="lead-inbox" aria-labelledby="inbox-title">
+              <div class="lead-inbox-head">
+                <div>
+                  <span class="lead-studio">Dune &amp; Grain</span>
+                  <h3 id="inbox-title">Studio Inbox</h3>
+                </div>
+                <span id="lead-count" class="lead-count">0 Enquiries</span>
+              </div>
+              <div class="lead-record" id="lead-record">
+                <div class="lead-record-top">
+                  <span class="lead-avatar" id="lead-avatar" aria-hidden="true"
+                    >—</span
+                  >
+                  <div>
+                    <strong id="lead-subject">Waiting For A Message</strong>
+                    <p id="lead-detail">
+                      Send a sample to watch it arrive here.
+                    </p>
+                  </div>
+                </div>
+                <dl class="lead-fields">
+                  <div>
+                    <dt>Assigned To</dt>
+                    <dd id="lead-owner">—</dd>
+                  </div>
+                  <div>
+                    <dt>Follow-Up Due</dt>
+                    <dd id="lead-due">—</dd>
+                  </div>
+                </dl>
+                <p class="lead-task" id="lead-task" hidden></p>
+              </div>
+              <div class="lead-footer">
+                <ol class="lead-progress" aria-label="Enquiry progress">
+                  <li>Received</li>
+                  <li>Assigned</li>
+                  <li>Scheduled</li>
+                </ol>
+                <button
+                  type="button"
+                  id="replay"
+                  class="button secondary"
+                  disabled
+                >
                   Replay
                 </button>
               </div>
+              <p class="sr-only" id="inbox-status" role="status"></p>
             </div>
           </div>
         </div>

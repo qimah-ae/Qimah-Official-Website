@@ -8,6 +8,10 @@ function selectButton(group, selected) {
 }
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+if (!reducedMotion.matches && (!location.hash || location.hash === "#top")) {
+  byId("top").classList.add("hero-entering");
+}
 let cancelArrival = () => {};
 
 function navigateTo(section, focusTarget) {
@@ -162,9 +166,11 @@ const enquiries = {
       Message:
         "Could you quote for redesigning our villa living room in Dubai?",
     },
-    inbox: "Website form · Villa design quote from Mariam Al Noor",
-    owner: "Layla · Studio coordinator handles new design projects.",
-    task: "Tomorrow, 10:00 AM · Ask for the room dimensions and arrange a consultation.",
+    channel: "Website form",
+    subject: "Villa Redesign Quote",
+    owner: "Layla · Studio coordinator",
+    due: "Tomorrow, 10:00 AM",
+    task: "Ask for room dimensions and arrange a consultation.",
   },
   booking: {
     sample: {
@@ -172,9 +178,11 @@ const enquiries = {
       Source: "WhatsApp",
       Message: "Can I book an apartment styling consultation this Friday?",
     },
-    inbox: "WhatsApp · Appointment request from Omar Hassan",
-    owner: "Sara · The booking coordinator checks the studio calendar.",
-    task: "Today, 3:00 PM · Offer two consultation times and confirm the slot.",
+    channel: "WhatsApp",
+    subject: "Styling Consultation",
+    owner: "Sara · Booking coordinator",
+    due: "Today, 3:00 PM",
+    task: "Offer two consultation times and confirm the slot.",
   },
   urgent: {
     sample: {
@@ -183,9 +191,11 @@ const enquiries = {
       Message:
         "We haven’t received the revised quote and need it before tomorrow’s approval meeting.",
     },
-    inbox: "Email · Existing customer needs a revised quote urgently",
-    owner: "Amal · The account lead can find and approve the revision.",
-    task: "Within one hour · Send the revised quote and confirm receipt.",
+    channel: "Email",
+    subject: "Urgent Quote Revision",
+    owner: "Amal · Account lead",
+    due: "Within One Hour",
+    task: "Send the revised quote and confirm receipt.",
   },
 };
 
@@ -360,77 +370,110 @@ for (const button of profileActions) {
   });
 }
 
-const inboxItems = [...all("#inbox li")];
-const inboxStatus = byId("inbox-status");
-const send = byId("send");
-const nextLead = byId("advance-lead");
-const webSend = byId("web-send");
-const replay = byId("replay");
+const leadDemo = byId("lead-demo");
+const leadRecord = byId("lead-record");
 const leadButtons = all("[data-lead]");
-const waitingSteps = inboxItems.map(
-  (item) => item.querySelector("span").textContent,
-);
+const leadProgress = [...all(".lead-progress li")];
+const leadStatus = byId("inbox-status");
+const replay = byId("replay");
 let selectedLead = "quote";
-let leadStep = -1;
+let runningLead = null;
+let leadTimers = [];
+
+function clearLeadTimers() {
+  leadTimers.forEach((timer) => clearTimeout(timer));
+  leadTimers = [];
+}
 
 function chooseLead(key) {
   selectedLead = key;
+  const { channel, sample } = enquiries[key];
   selectButton(
     leadButtons,
     [...leadButtons].find((button) => button.dataset.lead === key),
   );
-  renderSample(byId("automation-sample"), enquiries[key].sample);
-  leadStep = -1;
-  inboxStatus.textContent =
-    "Start a sample to see how the right person gets the next task.";
-  nextLead.disabled = true;
-  replay.disabled = true;
-  for (const [index, item] of inboxItems.entries()) {
-    item.querySelector("span").textContent = waitingSteps[index];
-    item.classList.remove("done");
-    item.removeAttribute("aria-current");
-  }
+  byId("lead-channel").textContent = channel;
+  byId("lead-sender").textContent = sample.Customer;
+  byId("lead-message").textContent = sample.Message;
 }
 
-function advanceLead() {
-  const { inbox, owner, task } = enquiries[selectedLead];
-  const stages = [inbox, owner, task];
-  leadStep += 1;
-  const item = inboxItems[leadStep];
-  item.querySelector("span").textContent = stages[leadStep];
-  item.classList.add("done");
-  for (const [index, entry] of inboxItems.entries()) {
-    if (index === leadStep) entry.setAttribute("aria-current", "step");
-    else entry.removeAttribute("aria-current");
+function showLeadStep(step, enquiry) {
+  const { channel, sample, subject, owner, due, task } = enquiry;
+  leadDemo.dataset.step = String(step);
+  byId("lead-count").textContent = "1 Enquiry";
+  byId("lead-avatar").textContent = sample.Customer.split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+  byId("lead-subject").textContent = subject;
+  byId("lead-detail").textContent = `${sample.Customer} · ${channel}`;
+  byId("lead-owner").textContent = step >= 2 ? owner : "Assigning…";
+  byId("lead-due").textContent = step === 3 ? due : "Pending";
+  byId("lead-task").hidden = step !== 3;
+  byId("lead-task").textContent = step === 3 ? task : "";
+  for (const [index, item] of leadProgress.entries()) {
+    item.classList.toggle("complete", index < step);
+    if (index === step - 1) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
   }
-  inboxStatus.textContent = [
-    "Message captured. Next, choose its owner.",
-    "Owner assigned. Next, schedule the follow-up.",
-    "Follow-up scheduled. Your team knows who replies and by when.",
-  ][leadStep];
-  nextLead.disabled = leadStep === stages.length - 1;
-  if (nextLead.disabled && document.activeElement === nextLead) replay.focus();
-  replay.disabled = false;
+  leadStatus.textContent =
+    step === 3
+      ? `${subject}. Assigned to ${owner}. Follow-up due ${due}. ${task}`
+      : step === 2
+        ? `Assigned to ${owner}.`
+        : `Received ${subject} from ${sample.Customer}.`;
+  if (step === 3) runningLead = null;
 }
 
-function startLead(key) {
+function sendLead(key) {
+  clearLeadTimers();
   chooseLead(key);
-  advanceLead();
+  const enquiry = enquiries[key];
+  runningLead = key;
+  replay.disabled = false;
+  replay.dataset.leadKey = key;
+  if (reducedMotion.matches) {
+    showLeadStep(3, enquiry);
+    return;
+  }
+  showLeadStep(1, enquiry);
+  leadRecord.getAnimations?.().forEach((animation) => animation.cancel());
+  leadRecord.animate?.(
+    [
+      { transform: "translateY(7px)", opacity: 0.58 },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 280, easing: "ease-out" },
+  );
+  leadTimers = [
+    setTimeout(() => showLeadStep(2, enquiry), 650),
+    setTimeout(() => showLeadStep(3, enquiry), 1350),
+  ];
 }
 
-chooseLead("quote");
 for (const button of leadButtons) {
   button.addEventListener("click", () => chooseLead(button.dataset.lead));
 }
-send.addEventListener("click", () => startLead(selectedLead));
-nextLead.addEventListener("click", advanceLead);
-replay.addEventListener("click", () => {
-  startLead(selectedLead);
-  replay.focus();
+byId("send").addEventListener("click", () => {
+  sendLead(selectedLead);
+  if (leadRecord.getBoundingClientRect().bottom > innerHeight) {
+    byId("inbox-title").scrollIntoView({
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+      block: "start",
+    });
+  }
 });
-webSend.addEventListener("click", () => {
-  startLead("quote");
+replay.addEventListener("click", () => sendLead(replay.dataset.leadKey));
+byId("web-send").addEventListener("click", () => {
+  sendLead("quote");
   navigateTo(byId("automation"));
+});
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches && runningLead) {
+    clearLeadTimers();
+    leadRecord.getAnimations?.().forEach((animation) => animation.cancel());
+    showLeadStep(3, enquiries[runningLead]);
+  }
 });
 
 const scenarios = [

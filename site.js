@@ -9,9 +9,23 @@ function selectButton(group, selected) {
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-if (!reducedMotion.matches && (!location.hash || location.hash === "#top")) {
-  byId("top").classList.add("hero-entering");
+const scrollCurtain = document.querySelector(".scroll-curtain");
+
+function updateScrollCurtain() {
+  const remaining =
+    document.documentElement.scrollHeight - innerHeight - scrollY;
+  scrollCurtain.style.setProperty(
+    "--curtain-strength",
+    String(Math.max(0, Math.min(1, remaining / 180))),
+  );
 }
+
+window.addEventListener("scroll", updateScrollCurtain, { passive: true });
+window.addEventListener("resize", updateScrollCurtain);
+if ("ResizeObserver" in window)
+  new ResizeObserver(updateScrollCurtain).observe(document.body);
+updateScrollCurtain();
+
 let cancelArrival = () => {};
 
 function navigateTo(section, focusTarget) {
@@ -196,6 +210,53 @@ const enquiries = {
     owner: "Amal · Account lead",
     due: "Within One Hour",
     task: "Send the revised quote and confirm receipt.",
+  },
+  visit: {
+    sample: {
+      Customer: "Hessa Al Suwaidi",
+      Message:
+        "Can someone visit our new café in Jumeirah before we decide on a layout?",
+    },
+    channel: "Website form",
+    subject: "Café Site Visit",
+    owner: "Yousef · Site coordinator",
+    due: "Tomorrow, 11:30 AM",
+    task: "Confirm the location and book a site visit with the designer.",
+  },
+  change: {
+    sample: {
+      Customer: "Zainab Farooq",
+      Message: "Could we move Thursday’s material review to next week?",
+    },
+    channel: "WhatsApp",
+    subject: "Material Review Reschedule",
+    owner: "Sara · Booking coordinator",
+    due: "Today, 4:00 PM",
+    task: "Release the previous slot and offer two new times.",
+  },
+  referral: {
+    sample: {
+      Customer: "Kareem Abbas",
+      Message:
+        "I’m referring a client who needs help furnishing two holiday apartments.",
+    },
+    channel: "Partner email",
+    subject: "Two-Apartment Referral",
+    owner: "Rania · Partnerships lead",
+    due: "Next Business Day",
+    task: "Thank the partner and request an introduction with the client’s consent.",
+  },
+  support: {
+    sample: {
+      Customer: "Reem Al Mazrouei",
+      Message:
+        "The new cabinet door isn’t closing properly. Can you take a look?",
+    },
+    channel: "Aftercare form",
+    subject: "Cabinet Aftercare",
+    owner: "Tariq · Aftercare coordinator",
+    due: "Within Two Hours",
+    task: "Ask for a photo and confirm who will inspect the cabinet.",
   },
 };
 

@@ -10,10 +10,22 @@
     <title>Qimah — Elevating Ideas To New Heights</title>
     <link rel="icon" href="assets/qimah.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      if (
+        matchMedia("(prefers-reduced-motion: no-preference)").matches &&
+        (!location.hash || location.hash === "#top")
+      ) {
+        document.documentElement.classList.add("site-entering");
+      }
+    </script>
     <script src="contact-config.js" defer></script>
     <script src="site.js" defer></script>
   </head>
   <body>
+    <div class="site-intro" aria-hidden="true">
+      <img src="assets/qimah.svg" alt="" width="112" height="92" />
+    </div>
+    <div class="scroll-curtain" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
       <div class="shell header-inner">
@@ -565,6 +577,19 @@
                 </button>
                 <button type="button" data-lead="urgent" aria-pressed="false">
                   Urgent Email
+                </button>
+                <button type="button" data-lead="visit" aria-pressed="false">
+                  Site Visit</button
+                ><button type="button" data-lead="change" aria-pressed="false">
+                  Reschedule</button
+                ><button
+                  type="button"
+                  data-lead="referral"
+                  aria-pressed="false"
+                >
+                  Partner Referral</button
+                ><button type="button" data-lead="support" aria-pressed="false">
+                  Aftercare Request
                 </button>
               </div>
               <div class="lead-envelope">
